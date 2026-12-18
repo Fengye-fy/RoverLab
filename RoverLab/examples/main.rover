@@ -1,0 +1,5 @@
+require left right line
+param cruise 0.46 0.1 0.75 0.01 m/s
+param kp 44 0 100 1 rad/s/m
+forward = cruise
+yaw = error kp * -1 *

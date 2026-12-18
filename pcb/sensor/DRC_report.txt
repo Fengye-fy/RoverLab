@@ -1,0 +1,5 @@
+DRC report for LineCar-Sensor
+tracks: 343 segments, vias: 44
+min clearance measured: 0.240 mm (rule 0.2 mm, raster tolerance 0.025)
+route failed: none
+errors: 0

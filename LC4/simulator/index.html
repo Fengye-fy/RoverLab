@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>LC4 四驱 · 循迹仿真实验室</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="bar"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#14785d"/><path d="M6 23h7c6 0 1-12 8-12h7M7 17h4m12 0h4" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg><b>LC4 四驱</b><span>循迹仿真实验室</span><button id="csv">↓　导出 CSV</button></div></header>
+<main><section>
+<article><div class="top"><h2 id="title">相切双环</h2><em id="state">计算中</em><div class="tabs"><button id="map" class="on">全场俯视</button><button id="follow">3D 跟车</button><button id="fly">自由飞行</button></div></div>
+<div id="scene"><canvas id="flat"></canvas><canvas id="three" tabindex="0" aria-label="三维镜头"></canvas><div id="camtools"><span id="hint"></span><button id="home">重置镜头</button><button id="locate">定位小车</button></div><div id="caption">3D 跟车　↗</div><div id="legend"><i></i>黑线　<i></i>车心轨迹</div><div id="scale"></div></div>
+<div class="play"><button class="green" id="play">▶　开始</button><button id="reset" title="回到起点">↺</button><input type="range" min="0" value="0" id="time" aria-label="回放时间"><code id="clock"></code><select id="rate" aria-label="播放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div></article>
+<article class="live"><div class="metrics" id="metrics"></div><div class="bottom"><div><h3>传感器中心偏差 <small>mm</small></h3><canvas id="chart"></canvas></div><div><h3>灰度传感器 <small>左 → 右</small></h3><div id="bars"></div></div></div></article>
+</section><aside><article><div class="top"><h2>仿真设置</h2><button id="defaults">恢复默认</button></div>
+<form id="config">
+<label>赛道<select id="track"><option value="0">宽弯赛道</option><option value="1">相切双环</option></select></label>
+<label>控制器<select id="pro"><option value="0">STM32 · LC4</option></select></label>
+<label>圆环识别<input type="checkbox" id="mode"></label>
+<div id="pid"><h3>控制参数</h3></div>
+<details><summary>赛道与扰动</summary><div id="env"></div></details>
+<button class="green" id="apply">应用参数并运行</button><small id="note">控制周期 2 ms · 运动步长 0.5 ms</small>
+</form></article><article class="result"><h3>全程验证</h3><div id="outcome"></div><div id="compare"></div></article></aside></main>
+<script src="core.js"></script><script src="engine.js"></script><script src="three.min.js"></script><script src="model.js"></script><script src="view.js"></script><script src="camera.js"></script><script src="app.js"></script></body></html>
+
+

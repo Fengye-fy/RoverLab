@@ -1,0 +1,10 @@
+﻿Comment,Designator,Footprint,LCSC Part #,Quantity,Description,Assembly
+10uF,C1,C_0805_2012Metric,C15850,1,0805 25V,SMT(嘉立创贴)
+100nF,C2,C_0805_2012Metric,C49678,1,0805,SMT(嘉立创贴)
+SENSOR,J1,IDC-Header_2x06_P2.54mm_Vertical,,1,2x6P 2.54 简易牛角座,手焊
+S8050,Q1,SOT-23,C2146,1,红外灯开关,SMT(嘉立创贴)
+220R,"R1,R2,R3,R4,R5,R6,R7",R_0805_2012Metric,C17557,7,0805 红外LED限流,SMT(嘉立创贴)
+10k,"R8,R9,R10,R11,R12,R13,R14",R_0805_2012Metric,C17414,7,0805 光敏管上拉,SMT(嘉立创贴)
+1k,R15,R_0805_2012Metric,C17513,1,0805,SMT(嘉立创贴)
+10k,R16,R_0805_2012Metric,C17414,1,0805,SMT(嘉立创贴)
+TCRT5000,"U1,U2,U3,U4,U5,U6,U7",Vishay_TCRT5000,,7,反射式红外传感器（装在背面，朝地）,手焊

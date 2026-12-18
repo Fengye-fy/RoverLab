@@ -1,0 +1,53 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "manual": "1.0",
+  "id": "sprint",
+  "name": "直线标定场",
+  "unit": "mm",
+  "extent": [
+    4000,
+    2400
+  ],
+  "points": [
+    [
+      -1200,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1200,
+      0
+    ]
+  ],
+  "start": [
+    -1200,
+    0,
+    90
+  ],
+  "signs": [],
+  "obstacles": [
+    {
+      "id": "box1",
+      "center": [
+        400,
+        150,
+        700
+      ],
+      "size": [
+        300,
+        300,
+        300
+      ]
+    }
+  ],
+  "surface": "rigid",
+  "lineWidth": 26,
+  "checks": 3,
+  "finish": "ordered",
+  "limit": 30,
+  "collision": "fail"
+}

@@ -1,0 +1,30 @@
+﻿Comment,Designator,Footprint,LCSC Part #,Quantity,Description,Assembly
+5V 有源蜂鸣器,BZ1,Buzzer_12x9.5RM7.6,,1,12x9.5mm,手焊
+220uF 16V,C1,CP_Radial_D6.3mm_P2.50mm,,1,电解电容 6.3x11 （电机电源储能）,手焊
+10uF,"C2,C6",C_0805_2012Metric,C15850,2,0805 25V,SMT(嘉立创贴)
+100nF,"C3,C4,C8",C_0805_2012Metric,C49678,3,0805,SMT(嘉立创贴)
+22uF,C5,C_0805_2012Metric,C45783,1,0805 25V,SMT(嘉立创贴)
+RED,D1,LED_0805_2012Metric,C84256,1,0805 电源指示,SMT(嘉立创贴)
+PTC 2A,F1,Fuse_1812_4532Metric,,1,1812 自恢复保险丝 保持2A（立创搜 SMD1812P200TF）,SMT(嘉立创贴)
+BAT 7.4V,J1,TerminalBlock_KF301-2P_P5.08mm,,1,KF301-2P 5.08mm,手焊
+MOTOR L,J2,TerminalBlock_KF301-2P_P5.08mm,,1,KF301-2P 5.08mm,手焊
+MOTOR R,J3,TerminalBlock_KF301-2P_P5.08mm,,1,KF301-2P 5.08mm,手焊
+SENSOR,J4,IDC-Header_2x06_P2.54mm_Vertical,,1,2x6P 2.54 简易牛角座,手焊
+OLED,J5,PinSocket_1x04_P2.54mm_Vertical,,1,1x4P 2.54 排母（插 0.96寸 OLED）,手焊
+UART/BT,J6,PinHeader_1x04_P2.54mm_Vertical,,1,1x4P 2.54 排针（串口/蓝牙 HC-05）,手焊
+ENC-L,J7,PinHeader_1x04_P2.54mm_Vertical,,1,1x4P 2.54mm 3.3V,手焊
+ENC-R,J8,PinHeader_1x04_P2.54mm_Vertical,,1,1x4P 2.54mm 3.3V,手焊
+IMU,J9,PinHeader_1x04_P2.54mm_Vertical,,1,1x4P 2.54mm 3.3V,手焊
+RANGE,J10,PinHeader_1x04_P2.54mm_Vertical,,1,1x4P 2.54mm 3.3V,手焊
+AO3401A,Q1,SOT-23,C15127,1,P-MOS 防反接,SMT(嘉立创贴)
+S8050,Q2,SOT-23,C2146,1,蜂鸣器驱动,SMT(嘉立创贴)
+10k,R1,R_0805_2012Metric,C17414,1,0805,SMT(嘉立创贴)
+20k,R2,R_0805_2012Metric,C4328,1,0805 电池分压,SMT(嘉立创贴)
+10k,R3,R_0805_2012Metric,C17414,1,0805 电池分压,SMT(嘉立创贴)
+1k,"R4,R7",R_0805_2012Metric,C17513,2,0805,SMT(嘉立创贴)
+4.7k,"R5,R6",R_0805_2012Metric,C17673,2,0805 I2C 上拉,SMT(嘉立创贴)
+KEY1 RUN,SW1,SW_PUSH_6mm,,1,6x6x5 轻触开关,手焊
+KEY2 CAL,SW2,SW_PUSH_6mm,,1,6x6x5 轻触开关,手焊
+STM32F103C8T6 BluePill,U1,BluePill_Socket_2x1x20_600mil,,1,1x20P 2.54mm 排母 x2（插蓝色核心板）,手焊
+TB6612FNG,U2,SSOP-24_5.3x8.2mm_P0.65mm,C88224,1,双路电机驱动,SMT(嘉立创贴)
+AMS1117-5.0,U3,SOT-223-3_TabPin2,C6187,1,5V 稳压,SMT(嘉立创贴)

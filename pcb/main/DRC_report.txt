@@ -1,0 +1,5 @@
+DRC report for LineCar-Main
+tracks: 464 segments, vias: 66
+min clearance measured: 0.175 mm (rule 0.2 mm, raster tolerance 0.025)
+route failed: none
+errors: 0

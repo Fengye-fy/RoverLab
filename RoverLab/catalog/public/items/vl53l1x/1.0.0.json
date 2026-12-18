@@ -1,0 +1,1 @@
+{"bus":"I²C","id":"vl53l1x","kind":"range","name":"VL53L1X","note":"标称最大量程和典型全视场 · 环境光与反射率会影响实测值","params":{"cone":27,"maxM":4},"version":"1.0.0"}

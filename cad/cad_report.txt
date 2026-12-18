@@ -1,0 +1,16 @@
+底盘_3D打印                bodies=1 volume=   53241 mm3 bbox x[-46.0,46.0] y[-20.0,124.0] z[17.3,45.3]
+万向球座_3D打印              bodies=1 volume=    4492 mm3 bbox x[-19.0,19.0] y[-19.0,19.0] z[4.0,17.3]
+传感器垫片_3D打印x2           bodies=1 volume=     110 mm3 bbox x[-4.0,4.0] y[-4.0,4.0] z[0.0,2.7]
+TT电机_L                 bodies=1 volume=   26880 mm3 bbox x[-55.3,-18.7] y[-16.4,53.6] z[21.3,43.7]
+TT电机_R                 bodies=1 volume=   26880 mm3 bbox x[18.7,55.3] y[-16.4,53.6] z[21.3,43.7]
+车轮65mm_L               bodies=1 volume=   79690 mm3 bbox x[-74.0,-48.0] y[-32.5,32.5] z[0.0,65.0]
+车轮65mm_R               bodies=1 volume=   79690 mm3 bbox x[48.0,74.0] y[-32.5,32.5] z[0.0,65.0]
+18650电池盒x2             bodies=1 volume=   52359 mm3 bbox x[-20.5,20.5] y[4.0,81.0] z[21.3,41.3]
+主控底板_PCB               bodies=1 volume=   11136 mm3 bbox x[-35.0,35.0] y[-22.0,78.0] z[46.3,47.9]
+主控底板_元件                bodies=30 volume=   12810 mm3 bbox x[-33.9,33.9] y[-20.9,78.7] z[47.9,61.0]
+循迹板_PCB                bodies=1 volume=    3943 mm3 bbox x[-44.5,44.5] y[107.2,135.2] z[13.0,14.6]
+循迹板_元件                 bodies=27 volume=    4764 mm3 bbox x[-41.0,43.2] y[108.5,130.1] z[6.0,23.6]
+铜柱M3x25x4              bodies=4 volume=    1885 mm3 bbox x[-32.8,32.8] y[-19.8,60.8] z[21.3,46.3]
+钢珠16mm                 bodies=1 volume=    2145 mm3 bbox x[-8.0,8.0] y[-8.0,8.0] z[0.0,16.0]
+
+interference check: 0

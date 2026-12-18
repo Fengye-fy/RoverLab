@@ -1,0 +1,5 @@
+DRC report for LineCar-Pro
+tracks: 541 segments, vias: 68
+min clearance measured: 0.175 mm (rule 0.2 mm, raster tolerance 0.025)
+route failed: none
+errors: 0

@@ -1,0 +1,1 @@
+{"bus":"PWM / H 桥","id":"motor-300","kind":"drive","name":"编码减速电机 · 300 rpm","note":"通用仿真预设 · 仅模拟速度响应","params":{"rpm":300,"tauMs":45},"version":"1.0.0"}

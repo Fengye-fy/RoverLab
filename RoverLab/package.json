@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "esbuild": "0.25.12",
+    "occt-import-js": "0.0.23",
+    "three": "0.160.1"
+  }
+}

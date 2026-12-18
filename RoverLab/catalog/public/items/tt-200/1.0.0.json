@@ -1,0 +1,1 @@
+{"bus":"PWM / H 桥","id":"tt-200","kind":"drive","name":"TT 减速电机 · 200 rpm","note":"按轮端转速限幅 · 时间常数为估计值，作用于同侧驱动组","params":{"rpm":200,"tauMs":55},"version":"1.0.0"}

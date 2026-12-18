@@ -1,0 +1,16 @@
+M48
+; DRILL file - LineCar - NPTH
+; FORMAT={-:-/ absolute / metric / decimal}
+FMAT,2
+METRIC
+T1C3.200
+%
+G90
+G05
+T1
+X13.500Y5.000
+X56.500Y5.000
+X5.000Y80.000
+X65.000Y80.000
+T0
+M30

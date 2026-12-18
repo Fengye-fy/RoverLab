@@ -1,0 +1,1 @@
+{"kind":"vehicle","name":"LC4 Vision","stock":0,"bindings":{"5":"left","6":"left","11":"right","12":"right","17":"left","18":"left","23":"right","24":"right","94":"camera","96":"range","line":"line"},"hardware":{},"install":{},"span":170,"radius":32.5,"slip":0.8,"gainL":1,"gainR":1,"ahead":145,"pitch":12.7,"tilt":6,"height":0,"fov":60,"rangeY":0}

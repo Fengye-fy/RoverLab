@@ -1,0 +1,1 @@
+{"bus":"I²C","id":"tof-near","kind":"range","name":"近距 ToF · 1 m","note":"通用仿真预设 · 狭窄通道测试","params":{"cone":18,"maxM":1},"version":"1.0.0"}

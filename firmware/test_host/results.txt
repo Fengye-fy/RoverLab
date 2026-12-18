@@ -1,0 +1,60 @@
+== 1. unit tests ==
+all algorithm tests passed
+== 2. main program tests (keys / serial commands / calibration / save) ==
+all main-program tests passed
+Pro sensor and feedback checks complete
+all main-program tests passed
+== 3. closed-loop simulation ==
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=26.91s  max_err=10.0mm  rms=1.7mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=19.58s  max_err=11.8mm  rms=2.6mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=15.30s  max_err=16.4mm  rms=3.8mm  lost=0
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=26.91s  max_err=9.9mm  rms=1.7mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=19.58s  max_err=11.8mm  rms=2.6mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=15.30s  max_err=16.5mm  rms=3.8mm  lost=0
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=27.22s  max_err=10.1mm  rms=1.8mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=19.96s  max_err=11.5mm  rms=2.7mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=15.63s  max_err=15.7mm  rms=3.8mm  lost=0
+== tangent rings, radius 0.18 m ==
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=17.67s  max_err=19.5mm  rms=3.4mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=12.99s  max_err=18.4mm  rms=4.9mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=10.19s  max_err=17.0mm  rms=5.8mm  lost=0
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=17.69s  max_err=19.6mm  rms=3.5mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=13.07s  max_err=18.3mm  rms=5.0mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=10.26s  max_err=16.7mm  rms=5.8mm  lost=0
+== tangent rings, radius 0.20 m ==
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=18.94s  max_err=20.1mm  rms=3.3mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=13.87s  max_err=18.6mm  rms=4.4mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=10.89s  max_err=17.2mm  rms=5.9mm  lost=0
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=18.96s  max_err=20.0mm  rms=3.3mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=13.97s  max_err=18.5mm  rms=4.6mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=10.98s  max_err=17.6mm  rms=6.0mm  lost=0
+== tangent rings, radius 0.25 m ==
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=21.95s  max_err=20.3mm  rms=3.1mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=16.00s  max_err=19.3mm  rms=3.7mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=12.51s  max_err=18.2mm  rms=4.8mm  lost=0
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=22.06s  max_err=20.6mm  rms=3.2mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=16.10s  max_err=19.2mm  rms=3.7mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=12.63s  max_err=18.1mm  rms=4.8mm  lost=0
+== tangent rings, radius 0.30 m ==
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=24.88s  max_err=20.8mm  rms=3.1mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=18.07s  max_err=20.1mm  rms=3.5mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=14.08s  max_err=18.9mm  rms=4.3mm  lost=0
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=24.96s  max_err=20.9mm  rms=3.0mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=18.16s  max_err=19.9mm  rms=3.4mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=14.26s  max_err=18.8mm  rms=4.4mm  lost=0
+== tangent rings, radius 0.35 m ==
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=27.56s  max_err=21.1mm  rms=3.0mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=20.06s  max_err=20.5mm  rms=3.4mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=15.60s  max_err=19.2mm  rms=4.0mm  lost=0
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=27.76s  max_err=21.1mm  rms=2.9mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=20.27s  max_err=20.4mm  rms=3.4mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=15.82s  max_err=18.7mm  rms=4.0mm  lost=0
+== tangent rings, radius 0.40 m ==
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=30.34s  max_err=21.7mm  rms=3.0mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=22.07s  max_err=20.7mm  rms=3.4mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=17.10s  max_err=19.4mm  rms=3.7mm  lost=0
+config kp=0.300 kd=0.0100 speed=350 : FINISHED  time=30.60s  max_err=21.8mm  rms=2.9mm  lost=0
+config kp=0.300 kd=0.0100 speed=480 : FINISHED  time=22.31s  max_err=20.5mm  rms=3.2mm  lost=0
+config kp=0.300 kd=0.0100 speed=620 : FINISHED  time=17.37s  max_err=19.3mm  rms=3.8mm  lost=0
+== 4. syntax check of all firmware sources (HAL stub) ==
+syntax check OK

@@ -1,0 +1,12 @@
+* text=auto
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.rlrig binary
+*.rlproj binary
+*.rlpart binary
+*.rlscene binary
+*.glb binary
+*.sqlite3 binary
+/RoverLab.html binary
+/LineCar.html binary
+/LC4/LC4.html binary

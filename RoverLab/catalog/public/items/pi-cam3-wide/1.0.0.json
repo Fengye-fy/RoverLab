@@ -1,0 +1,1 @@
+{"bus":"CSI-2","id":"pi-cam3-wide","kind":"camera","name":"Camera Module 3 广角","note":"树莓派广角镜头 · 仅模拟视场，未建模畸变","params":{"fov":67},"version":"1.0.0"}

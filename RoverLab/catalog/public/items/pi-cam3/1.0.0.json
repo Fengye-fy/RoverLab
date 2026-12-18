@@ -1,0 +1,1 @@
+{"bus":"CSI-2","id":"pi-cam3","kind":"camera","name":"Camera Module 3 标准","note":"树莓派标准镜头 · 全幅垂直视场，裁切模式需复测","params":{"fov":41},"version":"1.0.0"}

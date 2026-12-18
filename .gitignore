@@ -1,0 +1,34 @@
+# Local tools, dependencies and test artifacts
+/.claude/
+/.playwright-cli/
+/output/
+/RoverLab/_ui-backup-*/
+node_modules/
+.pio/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+
+# Root release bundles (keep manufacturing archives in subdirectories)
+/*.zip
+
+# Public distribution exclusions
+/RoverLab/catalog/parts.sqlite3*
+/RoverLab/catalog/origin.conf
+/RoverLab/catalog/roverlab.inc
+/RoverLab/catalog/install.sh
+/cad/SolidWorks/
+.board.pkl

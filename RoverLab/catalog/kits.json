@@ -1,0 +1,3270 @@
+[
+ {
+  "id": "pi-cam3",
+  "version": "2.0.0",
+  "name": "Camera Module 3 标准",
+  "kind": "camera",
+  "bus": "CSI-2",
+  "params": {
+   "fov": 41
+  },
+  "note": "模组端排线定义 · 垂直视场取全幅规格，图像裁切会改变视场",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     25,
+     24,
+     1.6,
+     624485
+    ],
+    [
+     "z",
+     -10.5,
+     -10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     -10.5,
+     10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     10.5,
+     -10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     10.5,
+     10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "box",
+     0,
+     0,
+     -3,
+     13,
+     13,
+     5,
+     2107702
+    ],
+    [
+     "z",
+     0,
+     0,
+     -6,
+     12,
+     5,
+     12,
+     2107702
+    ],
+    [
+     "z",
+     0,
+     0,
+     -8.6,
+     9.48,
+     0.6,
+     9.48,
+     11651282
+    ],
+    [
+     "z",
+     0,
+     0,
+     -9,
+     7.92,
+     0.6,
+     7.92,
+     1321040
+    ],
+    [
+     "z",
+     -1,
+     1,
+     -9.4,
+     2,
+     0.3,
+     2,
+     4234944
+    ],
+    [
+     "box",
+     0,
+     -8,
+     2,
+     18,
+     4,
+     3,
+     11651282
+    ],
+    [
+     "box",
+     -9,
+     -4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     -9,
+     0,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     -9,
+     4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     -4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     0,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ]
+   ],
+   "pins": [
+    [
+     "1,4,7,10",
+     "GND"
+    ],
+    [
+     "2/3",
+     "CSI D0 −/+"
+    ],
+    [
+     "5/6",
+     "CSI D1 −/+"
+    ],
+    [
+     "8/9",
+     "CSI CLK −/+"
+    ],
+    [
+     "11/12",
+     "CAM_IO0 / CAM_IO1"
+    ],
+    [
+     "13/14",
+     "SCL / SDA"
+    ],
+    [
+     "15",
+     "3V3 · 模组端 15 针，Pi 5 使用 22→15 排线"
+    ]
+   ],
+   "grams": 5,
+   "file": "picam.py",
+   "code": "# Raspberry Pi OS, python3-picamera2. Returns OpenCV-compatible BGR frames.\nfrom picamera2 import Picamera2\nclass Camera:\n    def __init__(self,index=0):\n        self.cam=Picamera2(index)\n        self.cam.configure(self.cam.create_video_configuration(main={'format':'RGB888','size':(640,480)}))\n        self.cam.start()\n    def read(self):\n        return self.cam.capture_array()\n    def close(self):\n        self.cam.stop()\n        self.cam.close()\nif __name__=='__main__':\n    camera=Camera()\n    try:print(camera.read().shape)\n    finally:camera.close()\n",
+   "platform": "Pi OS · Picamera2"
+  }
+ },
+ {
+  "id": "pi-cam3-wide",
+  "version": "2.0.0",
+  "name": "Camera Module 3 广角",
+  "kind": "camera",
+  "bus": "CSI-2",
+  "params": {
+   "fov": 67
+  },
+  "note": "模组端排线定义 · 垂直视场取全幅规格，图像裁切会改变视场",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     25,
+     24,
+     1.6,
+     624485
+    ],
+    [
+     "z",
+     -10.5,
+     -10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     -10.5,
+     10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     10.5,
+     -10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     10.5,
+     10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "box",
+     0,
+     0,
+     -3,
+     13,
+     13,
+     5,
+     2107702
+    ],
+    [
+     "z",
+     0,
+     0,
+     -6,
+     14,
+     5,
+     14,
+     2107702
+    ],
+    [
+     "z",
+     0,
+     0,
+     -8.6,
+     11.06,
+     0.6,
+     11.06,
+     11651282
+    ],
+    [
+     "z",
+     0,
+     0,
+     -9,
+     9.24,
+     0.6,
+     9.24,
+     1321040
+    ],
+    [
+     "z",
+     -1,
+     1,
+     -9.4,
+     2,
+     0.3,
+     2,
+     4234944
+    ],
+    [
+     "box",
+     0,
+     -8,
+     2,
+     18,
+     4,
+     3,
+     11651282
+    ],
+    [
+     "box",
+     -9,
+     -4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     -9,
+     0,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     -9,
+     4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     -4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     0,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ]
+   ],
+   "pins": [
+    [
+     "1,4,7,10",
+     "GND"
+    ],
+    [
+     "2/3",
+     "CSI D0 −/+"
+    ],
+    [
+     "5/6",
+     "CSI D1 −/+"
+    ],
+    [
+     "8/9",
+     "CSI CLK −/+"
+    ],
+    [
+     "11/12",
+     "CAM_IO0 / CAM_IO1"
+    ],
+    [
+     "13/14",
+     "SCL / SDA"
+    ],
+    [
+     "15",
+     "3V3 · 模组端 15 针，Pi 5 使用 22→15 排线"
+    ]
+   ],
+   "grams": 5,
+   "file": "picam.py",
+   "code": "# Raspberry Pi OS, python3-picamera2. Returns OpenCV-compatible BGR frames.\nfrom picamera2 import Picamera2\nclass Camera:\n    def __init__(self,index=0):\n        self.cam=Picamera2(index)\n        self.cam.configure(self.cam.create_video_configuration(main={'format':'RGB888','size':(640,480)}))\n        self.cam.start()\n    def read(self):\n        return self.cam.capture_array()\n    def close(self):\n        self.cam.stop()\n        self.cam.close()\nif __name__=='__main__':\n    camera=Camera()\n    try:print(camera.read().shape)\n    finally:camera.close()\n",
+   "platform": "Pi OS · Picamera2"
+  }
+ },
+ {
+  "id": "pi-cam2",
+  "version": "2.0.0",
+  "name": "Camera Module 2",
+  "kind": "camera",
+  "bus": "CSI-2",
+  "params": {
+   "fov": 48.8
+  },
+  "note": "模组端排线定义 · 垂直视场取全幅规格，图像裁切会改变视场",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     25,
+     24,
+     1.6,
+     624485
+    ],
+    [
+     "z",
+     -10.5,
+     -10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     -10.5,
+     10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     10.5,
+     -10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     10.5,
+     10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "box",
+     0,
+     0,
+     -3,
+     13,
+     13,
+     5,
+     2107702
+    ],
+    [
+     "z",
+     0,
+     0,
+     -6,
+     10,
+     5,
+     10,
+     2107702
+    ],
+    [
+     "z",
+     0,
+     0,
+     -8.6,
+     7.9,
+     0.6,
+     7.9,
+     11651282
+    ],
+    [
+     "z",
+     0,
+     0,
+     -9,
+     6.6000000000000005,
+     0.6,
+     6.6000000000000005,
+     1321040
+    ],
+    [
+     "z",
+     -1,
+     1,
+     -9.4,
+     2,
+     0.3,
+     2,
+     4234944
+    ],
+    [
+     "box",
+     0,
+     -8,
+     2,
+     18,
+     4,
+     3,
+     11651282
+    ],
+    [
+     "box",
+     -9,
+     -4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     -9,
+     0,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     -9,
+     4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     -4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     0,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ]
+   ],
+   "pins": [
+    [
+     "1,4,7,10",
+     "GND"
+    ],
+    [
+     "2/3",
+     "CSI D0 −/+"
+    ],
+    [
+     "5/6",
+     "CSI D1 −/+"
+    ],
+    [
+     "8/9",
+     "CSI CLK −/+"
+    ],
+    [
+     "11/12",
+     "CAM_IO0 / CAM_IO1"
+    ],
+    [
+     "13/14",
+     "SCL / SDA"
+    ],
+    [
+     "15",
+     "3V3 · 模组端 15 针，Pi 5 使用 22→15 排线"
+    ]
+   ],
+   "grams": 5,
+   "file": "picam.py",
+   "code": "# Raspberry Pi OS, python3-picamera2. Returns OpenCV-compatible BGR frames.\nfrom picamera2 import Picamera2\nclass Camera:\n    def __init__(self,index=0):\n        self.cam=Picamera2(index)\n        self.cam.configure(self.cam.create_video_configuration(main={'format':'RGB888','size':(640,480)}))\n        self.cam.start()\n    def read(self):\n        return self.cam.capture_array()\n    def close(self):\n        self.cam.stop()\n        self.cam.close()\nif __name__=='__main__':\n    camera=Camera()\n    try:print(camera.read().shape)\n    finally:camera.close()\n",
+   "platform": "Pi OS · Picamera2"
+  }
+ },
+ {
+  "id": "usb-camera",
+  "version": "2.0.0",
+  "name": "USB 广角 · UVC",
+  "kind": "camera",
+  "bus": "USB / UVC",
+  "params": {
+   "fov": 80
+  },
+  "note": "通用 UVC 视场估值",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     32,
+     24,
+     1.6,
+     1538748
+    ],
+    [
+     "z",
+     -14.0,
+     -10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     -14.0,
+     10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     14.0,
+     -10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     14.0,
+     10.0,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "box",
+     0,
+     0,
+     -3,
+     13,
+     13,
+     5,
+     2107702
+    ],
+    [
+     "z",
+     0,
+     0,
+     -6,
+     16,
+     5,
+     16,
+     2107702
+    ],
+    [
+     "z",
+     0,
+     0,
+     -8.6,
+     12.64,
+     0.6,
+     12.64,
+     11651282
+    ],
+    [
+     "z",
+     0,
+     0,
+     -9,
+     10.56,
+     0.6,
+     10.56,
+     1321040
+    ],
+    [
+     "z",
+     -1,
+     1,
+     -9.4,
+     2,
+     0.3,
+     2,
+     4234944
+    ],
+    [
+     "box",
+     0,
+     -8,
+     2,
+     18,
+     4,
+     3,
+     11651282
+    ],
+    [
+     "box",
+     -9,
+     -4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     -9,
+     0,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     -9,
+     4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     -4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     0,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ],
+    [
+     "box",
+     9,
+     4,
+     -1.35,
+     2,
+     1,
+     1,
+     2107702
+    ]
+   ],
+   "pins": [
+    [
+     "USB-A 1",
+     "VBUS"
+    ],
+    [
+     "2 / 3",
+     "D− / D+"
+    ],
+    [
+     "4",
+     "GND · 使用成品 USB 线"
+    ]
+   ],
+   "grams": 12,
+   "file": "uvc.py",
+   "code": "import cv2\nclass Camera:\n    def __init__(self,index=0):\n        self.cam=cv2.VideoCapture(index)\n        if not self.cam.isOpened():raise OSError('UVC unavailable')\n    def read(self):\n        ok,frame=self.cam.read()\n        if not ok:raise OSError('No frame')\n        return frame\n    def close(self):\n        self.cam.release()\nif __name__=='__main__':\n    camera=Camera()\n    try:print(camera.read().shape)\n    finally:camera.close()\n",
+   "platform": "Python · OpenCV"
+  }
+ },
+ {
+  "id": "vl53l1x",
+  "version": "2.0.0",
+  "name": "VL53L1X",
+  "kind": "range",
+  "bus": "I²C · 0x29",
+  "params": {
+   "maxM": 4,
+   "cone": 27
+  },
+  "note": "视场与量程用于近似仿真 · 不连接裸芯片",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     22,
+     17,
+     1.6,
+     1538748
+    ],
+    [
+     "z",
+     -9.0,
+     -6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     -9.0,
+     6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     9.0,
+     -6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     9.0,
+     6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "box",
+     0,
+     1,
+     -1.5,
+     6,
+     3.8,
+     1.6,
+     2107702
+    ],
+    [
+     "box",
+     -1.2,
+     1,
+     -2.4,
+     1,
+     1,
+     0.3,
+     6700699
+    ],
+    [
+     "box",
+     1.2,
+     1,
+     -2.4,
+     1,
+     1,
+     0.3,
+     11651282
+    ],
+    [
+     "box",
+     0,
+     -5,
+     -1.6,
+     13,
+     2,
+     2,
+     2107702
+    ],
+    [
+     "box",
+     -3.81,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     -1.27,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     1.27,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     3.81,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ]
+   ],
+   "pins": [
+    [
+     "VIN",
+     "Pi 3V3 · 带稳压和电平转换的 Adafruit 模块"
+    ],
+    [
+     "GND",
+     "Pi GND"
+    ],
+    [
+     "SDA",
+     "Pi GPIO2 / I²C SDA"
+    ],
+    [
+     "SCL",
+     "Pi GPIO3 / I²C SCL"
+    ]
+   ],
+   "grams": 4,
+   "file": "vl53l1x.py",
+   "code": "# Call read() at the sensor's measurement rate. None means no fresh valid sample.\nimport board, adafruit_vl53l1x\nclass Range:\n    def __init__(self):\n        self.dev=adafruit_vl53l1x.VL53L1X(board.I2C())\n        self.dev.distance_mode=2\n        self.dev.timing_budget=100\n        self.dev.start_ranging()\n    def read(self):\n        if not self.dev.data_ready:return None\n        try:cm=self.dev.distance\n        finally:self.dev.clear_interrupt()\n        return cm/100 if cm and 0<cm<=400 else None\n    def close(self):\n        self.dev.stop_ranging()\n",
+   "platform": "Pi · Blinka + adafruit-circuitpython-vl53l1x"
+  }
+ },
+ {
+  "id": "vl53l0x",
+  "version": "2.0.0",
+  "name": "VL53L0X",
+  "kind": "range",
+  "bus": "I²C · 0x29",
+  "params": {
+   "maxM": 2,
+   "cone": 25
+  },
+  "note": "视场与量程用于近似仿真 · 不连接裸芯片",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     22,
+     17,
+     1.6,
+     624485
+    ],
+    [
+     "z",
+     -9.0,
+     -6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     -9.0,
+     6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     9.0,
+     -6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     9.0,
+     6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "box",
+     0,
+     1,
+     -1.5,
+     6,
+     3.8,
+     1.6,
+     2107702
+    ],
+    [
+     "box",
+     -1.2,
+     1,
+     -2.4,
+     1,
+     1,
+     0.3,
+     6700699
+    ],
+    [
+     "box",
+     1.2,
+     1,
+     -2.4,
+     1,
+     1,
+     0.3,
+     11651282
+    ],
+    [
+     "box",
+     0,
+     -5,
+     -1.6,
+     13,
+     2,
+     2,
+     2107702
+    ],
+    [
+     "box",
+     -3.81,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     -1.27,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     1.27,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     3.81,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ]
+   ],
+   "pins": [
+    [
+     "VIN",
+     "Pi 3V3 · 带稳压和电平转换的 Adafruit 模块"
+    ],
+    [
+     "GND",
+     "Pi GND"
+    ],
+    [
+     "SDA",
+     "Pi GPIO2 / I²C SDA"
+    ],
+    [
+     "SCL",
+     "Pi GPIO3 / I²C SCL"
+    ]
+   ],
+   "grams": 4,
+   "file": "vl53l0x.py",
+   "code": "# Call read() at the sensor's measurement rate. None means no fresh valid sample.\nimport board, adafruit_vl53l0x\nclass Range:\n    def __init__(self):\n        self.dev=adafruit_vl53l0x.VL53L0X(board.I2C())\n    def read(self):\n        mm=self.dev.range\n        return mm/1000 if mm and 0<mm<=2000 else None\n    def close(self):\n        pass\n",
+   "platform": "Pi · Blinka + adafruit-circuitpython-vl53l0x"
+  }
+ },
+ {
+  "id": "vl6180x",
+  "version": "2.0.0",
+  "name": "VL6180X",
+  "kind": "range",
+  "bus": "I²C · 0x29",
+  "params": {
+   "maxM": 0.1,
+   "cone": 20
+  },
+  "note": "近距探头，不能覆盖默认停车距离",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     22,
+     17,
+     1.6,
+     8478651
+    ],
+    [
+     "z",
+     -9.0,
+     -6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     -9.0,
+     6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     9.0,
+     -6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "z",
+     9.0,
+     6.5,
+     -0.9,
+     2.8,
+     0.25,
+     2.8,
+     16760642
+    ],
+    [
+     "box",
+     0,
+     1,
+     -1.5,
+     6,
+     3.8,
+     1.6,
+     2107702
+    ],
+    [
+     "box",
+     -1.2,
+     1,
+     -2.4,
+     1,
+     1,
+     0.3,
+     6700699
+    ],
+    [
+     "box",
+     1.2,
+     1,
+     -2.4,
+     1,
+     1,
+     0.3,
+     11651282
+    ],
+    [
+     "box",
+     0,
+     -5,
+     -1.6,
+     13,
+     2,
+     2,
+     2107702
+    ],
+    [
+     "box",
+     -3.81,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     -1.27,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     1.27,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ],
+    [
+     "box",
+     3.81,
+     -5,
+     -4,
+     0.7,
+     0.7,
+     5,
+     16760642
+    ]
+   ],
+   "pins": [
+    [
+     "VIN",
+     "Pi 3V3 · 带稳压和电平转换的 Adafruit 模块"
+    ],
+    [
+     "GND",
+     "Pi GND"
+    ],
+    [
+     "SDA",
+     "Pi GPIO2 / I²C SDA"
+    ],
+    [
+     "SCL",
+     "Pi GPIO3 / I²C SCL"
+    ]
+   ],
+   "grams": 4,
+   "file": "vl6180x.py",
+   "code": "# Call read() at the sensor's measurement rate. None means no fresh valid sample.\nimport board, adafruit_vl6180x\nclass Range:\n    def __init__(self):\n        self.dev=adafruit_vl6180x.VL6180X(board.I2C())\n    def read(self):\n        mm=self.dev.range\n        return mm/1000 if mm and 0<mm<=100 else None\n    def close(self):\n        pass\n",
+   "platform": "Pi · Blinka + adafruit-circuitpython-vl6180x"
+  }
+ },
+ {
+  "id": "tfmini-s",
+  "version": "2.0.0",
+  "name": "TFmini-S",
+  "kind": "range",
+  "bus": "UART · 115200",
+  "params": {
+   "maxM": 12,
+   "cone": 2
+  },
+  "note": "默认厘米数据帧，独立 3.3 V TTL 串口。收发距离按米返回。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     42,
+     16,
+     15,
+     2107702
+    ],
+    [
+     "box",
+     0,
+     0,
+     -8,
+     40,
+     14,
+     2,
+     11651282
+    ],
+    [
+     "z",
+     -10,
+     0,
+     -10,
+     12,
+     4,
+     12,
+     2107702
+    ],
+    [
+     "z",
+     10,
+     0,
+     -10,
+     12,
+     4,
+     12,
+     2107702
+    ],
+    [
+     "z",
+     -10,
+     0,
+     -12,
+     8,
+     1,
+     8,
+     3291256
+    ],
+    [
+     "z",
+     10,
+     0,
+     -12,
+     8,
+     1,
+     8,
+     3291256
+    ]
+   ],
+   "pins": [
+    [
+     "1 黑",
+     "GND · 共地"
+    ],
+    [
+     "2 红",
+     "稳压 5 V"
+    ],
+    [
+     "3 白 RX",
+     "只读时留空"
+    ],
+    [
+     "4 绿 TX",
+     "USB-TTL RX · 3.3 V 逻辑"
+    ]
+   ],
+   "grams": 5,
+   "file": "tfmini.py",
+   "code": "import serial\ndef parse(frame):\n    if len(frame)!=9 or frame[:2]!=b'YY' or sum(frame[:8])%256!=frame[8]:return None\n    cm=int.from_bytes(frame[2:4],'little')\n    strength=int.from_bytes(frame[4:6],'little')\n    return cm/100 if 10<=cm<=1200 and 100<=strength<65535 else None\nclass Range:\n    def __init__(self,port):\n        self.link=serial.Serial(port,115200,timeout=.08)\n    def read(self):\n        self.link.reset_input_buffer()\n        data=self.link.read(18)\n        for i in range(len(data)-8):\n            m=parse(data[i:i+9])\n            if m is not None:return m\n        return None\n    def close(self):\n        self.link.close()\n",
+   "platform": "Python · pyserial"
+  }
+ },
+ {
+  "id": "tt-100",
+  "version": "2.0.0",
+  "name": "TT 轮组 · 100 rpm",
+  "kind": "drive",
+  "bus": "DRV8833 / PWM",
+  "params": {
+   "rpm": 100,
+   "tauMs": 85
+  },
+  "note": "65 mm 轮 · 电机时间常数估值。每侧共用控制信号，独立输出。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     -24,
+     0,
+     7,
+     18.6,
+     22,
+     37,
+     16760642
+    ],
+    [
+     "box",
+     -24,
+     0,
+     39,
+     18,
+     19,
+     27,
+     11651282
+    ],
+    [
+     "x",
+     -16,
+     0,
+     0,
+     5.4,
+     16,
+     5.4,
+     11651282
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     65.0,
+     26,
+     65.0,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     42,
+     27,
+     42,
+     16760642
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     12,
+     28,
+     12,
+     11651282
+    ],
+    [
+     "wheel",
+     0,
+     0.0,
+     13.0,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     11.26,
+     6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     11.26,
+     -6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     0.0,
+     -13.0,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     -11.26,
+     -6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     -11.26,
+     6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ]
+   ],
+   "pins": [
+    [
+     "AIN1 / AIN2",
+     "PB0 PWM / PB15 · 左侧"
+    ],
+    [
+     "BIN1 / BIN2",
+     "PB1 PWM / PB13 · 右侧"
+    ],
+    [
+     "nSLEEP",
+     "PB14，共用使能"
+    ],
+    [
+     "AOUT1/2",
+     "左电机两线，每桥一台"
+    ],
+    [
+     "BOUT1/2",
+     "右电机两线，每桥一台"
+    ],
+    [
+     "VM / GND",
+     "LC4 电机电源 / 共地，勿直连 GPIO"
+    ]
+   ],
+   "grams": 65,
+   "file": "motor.c",
+   "code": "/* LC4: pairs of DRV8833 inputs share logic only, never motor outputs. */\n#include \"motor.h\"\n#include \"board.h\"\n#include \"control.h\"\nstatic void drive(uint32_t ch, uint16_t dir_pin, int16_t cmd, int invert)\n{\n    int d = ctrl_cmd_to_duty(cmd);\n    if (invert) d = -d;\n    /* IN1 PWM, IN2 direction. Forward alternates drive/coast.\n       Reverse alternates brake/reverse, so invert PWM duty. */\n    HAL_GPIO_WritePin(GPIOB, dir_pin, d<0 ? GPIO_PIN_SET : GPIO_PIN_RESET);\n    uint32_t high = d<0 ? 1000+d : d;\n    __HAL_TIM_SET_COMPARE(&htim3,ch,high*(PWM_ARR+1UL)/1000UL);\n}\nvoid motor_set(int16_t left,int16_t right){\n    drive(TIM_CHANNEL_3,AIN1_PIN,left,MOTOR_L_INVERT);\n    drive(TIM_CHANNEL_4,BIN1_PIN,right,MOTOR_R_INVERT);\n}\nvoid motor_coast(void){ motor_set(0,0); }\nvoid motor_enable(int on){\n    HAL_GPIO_WritePin(STBY_PORT,STBY_PIN,on ? GPIO_PIN_SET : GPIO_PIN_RESET);\n}\n",
+   "platform": "STM32 HAL · 替换 LC4 工程 src/motor.c，依赖项目头文件"
+  }
+ },
+ {
+  "id": "tt-200",
+  "version": "2.0.0",
+  "name": "TT 轮组 · 200 rpm",
+  "kind": "drive",
+  "bus": "DRV8833 / PWM",
+  "params": {
+   "rpm": 200,
+   "tauMs": 55
+  },
+  "note": "65 mm 轮 · 电机时间常数估值。每侧共用控制信号，独立输出。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     -24,
+     0,
+     7,
+     18.6,
+     22,
+     37,
+     16760642
+    ],
+    [
+     "box",
+     -24,
+     0,
+     39,
+     18,
+     19,
+     27,
+     11651282
+    ],
+    [
+     "x",
+     -16,
+     0,
+     0,
+     5.4,
+     16,
+     5.4,
+     11651282
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     65.0,
+     26,
+     65.0,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     42,
+     27,
+     42,
+     16760642
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     12,
+     28,
+     12,
+     11651282
+    ],
+    [
+     "wheel",
+     0,
+     0.0,
+     13.0,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     11.26,
+     6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     11.26,
+     -6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     0.0,
+     -13.0,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     -11.26,
+     -6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     -11.26,
+     6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ]
+   ],
+   "pins": [
+    [
+     "AIN1 / AIN2",
+     "PB0 PWM / PB15 · 左侧"
+    ],
+    [
+     "BIN1 / BIN2",
+     "PB1 PWM / PB13 · 右侧"
+    ],
+    [
+     "nSLEEP",
+     "PB14，共用使能"
+    ],
+    [
+     "AOUT1/2",
+     "左电机两线，每桥一台"
+    ],
+    [
+     "BOUT1/2",
+     "右电机两线，每桥一台"
+    ],
+    [
+     "VM / GND",
+     "LC4 电机电源 / 共地，勿直连 GPIO"
+    ]
+   ],
+   "grams": 65,
+   "file": "motor.c",
+   "code": "/* LC4: pairs of DRV8833 inputs share logic only, never motor outputs. */\n#include \"motor.h\"\n#include \"board.h\"\n#include \"control.h\"\nstatic void drive(uint32_t ch, uint16_t dir_pin, int16_t cmd, int invert)\n{\n    int d = ctrl_cmd_to_duty(cmd);\n    if (invert) d = -d;\n    /* IN1 PWM, IN2 direction. Forward alternates drive/coast.\n       Reverse alternates brake/reverse, so invert PWM duty. */\n    HAL_GPIO_WritePin(GPIOB, dir_pin, d<0 ? GPIO_PIN_SET : GPIO_PIN_RESET);\n    uint32_t high = d<0 ? 1000+d : d;\n    __HAL_TIM_SET_COMPARE(&htim3,ch,high*(PWM_ARR+1UL)/1000UL);\n}\nvoid motor_set(int16_t left,int16_t right){\n    drive(TIM_CHANNEL_3,AIN1_PIN,left,MOTOR_L_INVERT);\n    drive(TIM_CHANNEL_4,BIN1_PIN,right,MOTOR_R_INVERT);\n}\nvoid motor_coast(void){ motor_set(0,0); }\nvoid motor_enable(int on){\n    HAL_GPIO_WritePin(STBY_PORT,STBY_PIN,on ? GPIO_PIN_SET : GPIO_PIN_RESET);\n}\n",
+   "platform": "STM32 HAL · 替换 LC4 工程 src/motor.c，依赖项目头文件"
+  }
+ },
+ {
+  "id": "tt-300",
+  "version": "2.0.0",
+  "name": "TT 轮组 · 300 rpm",
+  "kind": "drive",
+  "bus": "DRV8833 / PWM",
+  "params": {
+   "rpm": 300,
+   "tauMs": 45
+  },
+  "note": "65 mm 轮 · 电机时间常数估值。每侧共用控制信号，独立输出。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     -24,
+     0,
+     7,
+     18.6,
+     22,
+     37,
+     16760642
+    ],
+    [
+     "box",
+     -24,
+     0,
+     39,
+     18,
+     19,
+     27,
+     11651282
+    ],
+    [
+     "x",
+     -16,
+     0,
+     0,
+     5.4,
+     16,
+     5.4,
+     11651282
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     65.0,
+     26,
+     65.0,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     42,
+     27,
+     42,
+     16760642
+    ],
+    [
+     "wheel",
+     0,
+     0,
+     0,
+     12,
+     28,
+     12,
+     11651282
+    ],
+    [
+     "wheel",
+     0,
+     0.0,
+     13.0,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     11.26,
+     6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     11.26,
+     -6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     0.0,
+     -13.0,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     -11.26,
+     -6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ],
+    [
+     "wheel",
+     0,
+     -11.26,
+     6.5,
+     6,
+     27.5,
+     6,
+     2107702
+    ]
+   ],
+   "pins": [
+    [
+     "AIN1 / AIN2",
+     "PB0 PWM / PB15 · 左侧"
+    ],
+    [
+     "BIN1 / BIN2",
+     "PB1 PWM / PB13 · 右侧"
+    ],
+    [
+     "nSLEEP",
+     "PB14，共用使能"
+    ],
+    [
+     "AOUT1/2",
+     "左电机两线，每桥一台"
+    ],
+    [
+     "BOUT1/2",
+     "右电机两线，每桥一台"
+    ],
+    [
+     "VM / GND",
+     "LC4 电机电源 / 共地，勿直连 GPIO"
+    ]
+   ],
+   "grams": 65,
+   "file": "motor.c",
+   "code": "/* LC4: pairs of DRV8833 inputs share logic only, never motor outputs. */\n#include \"motor.h\"\n#include \"board.h\"\n#include \"control.h\"\nstatic void drive(uint32_t ch, uint16_t dir_pin, int16_t cmd, int invert)\n{\n    int d = ctrl_cmd_to_duty(cmd);\n    if (invert) d = -d;\n    /* IN1 PWM, IN2 direction. Forward alternates drive/coast.\n       Reverse alternates brake/reverse, so invert PWM duty. */\n    HAL_GPIO_WritePin(GPIOB, dir_pin, d<0 ? GPIO_PIN_SET : GPIO_PIN_RESET);\n    uint32_t high = d<0 ? 1000+d : d;\n    __HAL_TIM_SET_COMPARE(&htim3,ch,high*(PWM_ARR+1UL)/1000UL);\n}\nvoid motor_set(int16_t left,int16_t right){\n    drive(TIM_CHANNEL_3,AIN1_PIN,left,MOTOR_L_INVERT);\n    drive(TIM_CHANNEL_4,BIN1_PIN,right,MOTOR_R_INVERT);\n}\nvoid motor_coast(void){ motor_set(0,0); }\nvoid motor_enable(int on){\n    HAL_GPIO_WritePin(STBY_PORT,STBY_PIN,on ? GPIO_PIN_SET : GPIO_PIN_RESET);\n}\n",
+   "platform": "STM32 HAL · 替换 LC4 工程 src/motor.c，依赖项目头文件"
+  }
+ },
+ {
+  "id": "lc4-line",
+  "version": "2.0.0",
+  "name": "TCRT5000 × 7 · 12.7 mm",
+  "kind": "line",
+  "bus": "ADC × 7",
+  "params": {
+   "pitch": 12.7
+  },
+  "note": "LC4 的 12 针线序，紧凑或宽幅版本为假设同线序的仿真变体。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     88.89999999999999,
+     1.6,
+     27.94,
+     624485
+    ],
+    [
+     "box",
+     0,
+     5,
+     7,
+     24,
+     8,
+     8,
+     2107702
+    ],
+    [
+     "box",
+     -38.099999999999994,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -38.099999999999994,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -38.099999999999994,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     -25.4,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -25.4,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -25.4,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     -12.7,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -12.7,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -12.7,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     0.0,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     0.0,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     0.0,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     12.7,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     12.7,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     12.7,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     25.4,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     25.4,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     25.4,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     38.099999999999994,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     38.099999999999994,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     38.099999999999994,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ]
+   ],
+   "pins": [
+    [
+     "1 / 2",
+     "GND"
+    ],
+    [
+     "3 / 4",
+     "5V 红外 / 3V3 上拉"
+    ],
+    [
+     "5",
+     "PB8 · IR_EN"
+    ],
+    [
+     "6",
+     "S1 → PA0"
+    ],
+    [
+     "7",
+     "S2 → PA1"
+    ],
+    [
+     "8",
+     "S3 → PA2"
+    ],
+    [
+     "9",
+     "S4 → PA3"
+    ],
+    [
+     "10",
+     "S5 → PA4"
+    ],
+    [
+     "11",
+     "S6 → PA5"
+    ],
+    [
+     "12",
+     "S7 → PA6"
+    ]
+   ],
+   "grams": 13,
+   "file": "linesensor.c",
+   "code": "/**\n * linesensor.c —— 校准、归一化、加权平均求线位置\n */\n#include \"linesensor.h\"\n\nvoid line_cal_default(line_cal_t *c)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        c->min[i] = CAL_DEFAULT_MIN;\n        c->max[i] = CAL_DEFAULT_MAX;\n    }\n}\n\nvoid line_cal_begin(line_cal_t *c)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        c->min[i] = 4095;\n        c->max[i] = 0;\n    }\n}\n\nvoid line_cal_update(line_cal_t *c, const uint16_t *raw)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        if (raw[i] < c->min[i]) c->min[i] = raw[i];\n        if (raw[i] > c->max[i]) c->max[i] = raw[i];\n    }\n}\n\nint line_cal_valid(const line_cal_t *c, int *bad_idx)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        if (c->max[i] <= c->min[i] || (c->max[i] - c->min[i]) < CAL_MIN_SPAN) {\n            if (bad_idx) *bad_idx = i;\n            return 0;\n        }\n    }\n    if (bad_idx) *bad_idx = -1;\n    return 1;\n}\n\nvoid line_normalize(const line_cal_t *c, const uint16_t *raw, uint16_t *norm)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        int32_t lo = c->min[i];\n        int32_t span = (int32_t)c->max[i] - lo;\n        int32_t v;\n        if (span <= 0) {\n            v = 0;\n        } else {\n            v = ((int32_t)raw[i] - lo) * 1000 / span;\n            if (v < 0) v = 0;\n            if (v > 1000) v = 1000;\n        }\n#if !LINE_BLACK_ON_WHITE\n        v = 1000 - v;   /* 白线：反射强 -> 电压低 -> 取反 */\n#endif\n        norm[i] = (uint16_t)v;\n    }\n}\n\nvoid line_compute(const uint16_t *norm, line_result_t *r)\n{\n    int32_t sum_w = 0, sum_wx = 0;\n    uint16_t peak = 0, mask = 0;\n    uint8_t count = 0;\n\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        uint16_t v = norm[i];\n        if (v > peak) peak = v;\n        if (v >= LINE_DETECT) {\n            mask |= (uint16_t)(1u << i);\n            count++;\n        }\n        int32_t w = (int32_t)v - LINE_NOISE;     /* 去掉背景噪声 */\n        if (w > 0) {\n            int32_t x = (i - (SENSOR_NUM - 1) / 2) * 1000;   /* -3000..3000 */\n            sum_w  += w;\n            sum_wx += w * x;\n        }\n    }\n\n    r->peak = peak;\n    r->mask = mask;\n    r->count = count;\n    r->on_line = (peak >= LINE_DETECT) ? 1 : 0;\n    if (r->on_line && sum_w > 0) {\n        r->pos = sum_wx / sum_w;\n    }\n    /* 没看到线时 pos 保持上一次的值，由控制层处理丢线 */\n}\n",
+   "platform": "STM32 HAL · 依赖 LC4 ADC DMA 初始化与 linesensor.h"
+  }
+ },
+ {
+  "id": "line-8",
+  "version": "2.0.0",
+  "name": "TCRT5000 × 7 · 8 mm",
+  "kind": "line",
+  "bus": "ADC × 7",
+  "params": {
+   "pitch": 8
+  },
+  "note": "LC4 的 12 针线序，紧凑或宽幅版本为假设同线序的仿真变体。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     60.7,
+     1.6,
+     27.94,
+     624485
+    ],
+    [
+     "box",
+     0,
+     5,
+     7,
+     24,
+     8,
+     8,
+     2107702
+    ],
+    [
+     "box",
+     -24,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -24,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -24,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     -16,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -16,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -16,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     -8,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -8,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -8,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     0,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     0,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     0,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     8,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     8,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     8,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     16,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     16,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     16,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     24,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     24,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     24,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ]
+   ],
+   "pins": [
+    [
+     "1 / 2",
+     "GND"
+    ],
+    [
+     "3 / 4",
+     "5V 红外 / 3V3 上拉"
+    ],
+    [
+     "5",
+     "PB8 · IR_EN"
+    ],
+    [
+     "6",
+     "S1 → PA0"
+    ],
+    [
+     "7",
+     "S2 → PA1"
+    ],
+    [
+     "8",
+     "S3 → PA2"
+    ],
+    [
+     "9",
+     "S4 → PA3"
+    ],
+    [
+     "10",
+     "S5 → PA4"
+    ],
+    [
+     "11",
+     "S6 → PA5"
+    ],
+    [
+     "12",
+     "S7 → PA6"
+    ]
+   ],
+   "grams": 13,
+   "file": "linesensor.c",
+   "code": "/**\n * linesensor.c —— 校准、归一化、加权平均求线位置\n */\n#include \"linesensor.h\"\n\nvoid line_cal_default(line_cal_t *c)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        c->min[i] = CAL_DEFAULT_MIN;\n        c->max[i] = CAL_DEFAULT_MAX;\n    }\n}\n\nvoid line_cal_begin(line_cal_t *c)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        c->min[i] = 4095;\n        c->max[i] = 0;\n    }\n}\n\nvoid line_cal_update(line_cal_t *c, const uint16_t *raw)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        if (raw[i] < c->min[i]) c->min[i] = raw[i];\n        if (raw[i] > c->max[i]) c->max[i] = raw[i];\n    }\n}\n\nint line_cal_valid(const line_cal_t *c, int *bad_idx)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        if (c->max[i] <= c->min[i] || (c->max[i] - c->min[i]) < CAL_MIN_SPAN) {\n            if (bad_idx) *bad_idx = i;\n            return 0;\n        }\n    }\n    if (bad_idx) *bad_idx = -1;\n    return 1;\n}\n\nvoid line_normalize(const line_cal_t *c, const uint16_t *raw, uint16_t *norm)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        int32_t lo = c->min[i];\n        int32_t span = (int32_t)c->max[i] - lo;\n        int32_t v;\n        if (span <= 0) {\n            v = 0;\n        } else {\n            v = ((int32_t)raw[i] - lo) * 1000 / span;\n            if (v < 0) v = 0;\n            if (v > 1000) v = 1000;\n        }\n#if !LINE_BLACK_ON_WHITE\n        v = 1000 - v;   /* 白线：反射强 -> 电压低 -> 取反 */\n#endif\n        norm[i] = (uint16_t)v;\n    }\n}\n\nvoid line_compute(const uint16_t *norm, line_result_t *r)\n{\n    int32_t sum_w = 0, sum_wx = 0;\n    uint16_t peak = 0, mask = 0;\n    uint8_t count = 0;\n\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        uint16_t v = norm[i];\n        if (v > peak) peak = v;\n        if (v >= LINE_DETECT) {\n            mask |= (uint16_t)(1u << i);\n            count++;\n        }\n        int32_t w = (int32_t)v - LINE_NOISE;     /* 去掉背景噪声 */\n        if (w > 0) {\n            int32_t x = (i - (SENSOR_NUM - 1) / 2) * 1000;   /* -3000..3000 */\n            sum_w  += w;\n            sum_wx += w * x;\n        }\n    }\n\n    r->peak = peak;\n    r->mask = mask;\n    r->count = count;\n    r->on_line = (peak >= LINE_DETECT) ? 1 : 0;\n    if (r->on_line && sum_w > 0) {\n        r->pos = sum_wx / sum_w;\n    }\n    /* 没看到线时 pos 保持上一次的值，由控制层处理丢线 */\n}\n",
+   "platform": "STM32 HAL · 依赖 LC4 ADC DMA 初始化与 linesensor.h"
+  }
+ },
+ {
+  "id": "line-15",
+  "version": "2.0.0",
+  "name": "TCRT5000 × 7 · 15 mm",
+  "kind": "line",
+  "bus": "ADC × 7",
+  "params": {
+   "pitch": 15
+  },
+  "note": "LC4 的 12 针线序，紧凑或宽幅版本为假设同线序的仿真变体。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     102.7,
+     1.6,
+     27.94,
+     624485
+    ],
+    [
+     "box",
+     0,
+     5,
+     7,
+     24,
+     8,
+     8,
+     2107702
+    ],
+    [
+     "box",
+     -45,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -45,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -45,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     -30,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -30,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -30,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     -15,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     -15,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     -15,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     0,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     0,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     0,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     15,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     15,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     15,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     30,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     30,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     30,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ],
+    [
+     "box",
+     45,
+     -4,
+     0,
+     7,
+     6,
+     8,
+     2107702
+    ],
+    [
+     "y",
+     45,
+     -7,
+     0,
+     4,
+     0.7,
+     4,
+     3560834
+    ],
+    [
+     "box",
+     45,
+     1,
+     -7,
+     3,
+     1,
+     2,
+     11651282
+    ]
+   ],
+   "pins": [
+    [
+     "1 / 2",
+     "GND"
+    ],
+    [
+     "3 / 4",
+     "5V 红外 / 3V3 上拉"
+    ],
+    [
+     "5",
+     "PB8 · IR_EN"
+    ],
+    [
+     "6",
+     "S1 → PA0"
+    ],
+    [
+     "7",
+     "S2 → PA1"
+    ],
+    [
+     "8",
+     "S3 → PA2"
+    ],
+    [
+     "9",
+     "S4 → PA3"
+    ],
+    [
+     "10",
+     "S5 → PA4"
+    ],
+    [
+     "11",
+     "S6 → PA5"
+    ],
+    [
+     "12",
+     "S7 → PA6"
+    ]
+   ],
+   "grams": 13,
+   "file": "linesensor.c",
+   "code": "/**\n * linesensor.c —— 校准、归一化、加权平均求线位置\n */\n#include \"linesensor.h\"\n\nvoid line_cal_default(line_cal_t *c)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        c->min[i] = CAL_DEFAULT_MIN;\n        c->max[i] = CAL_DEFAULT_MAX;\n    }\n}\n\nvoid line_cal_begin(line_cal_t *c)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        c->min[i] = 4095;\n        c->max[i] = 0;\n    }\n}\n\nvoid line_cal_update(line_cal_t *c, const uint16_t *raw)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        if (raw[i] < c->min[i]) c->min[i] = raw[i];\n        if (raw[i] > c->max[i]) c->max[i] = raw[i];\n    }\n}\n\nint line_cal_valid(const line_cal_t *c, int *bad_idx)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        if (c->max[i] <= c->min[i] || (c->max[i] - c->min[i]) < CAL_MIN_SPAN) {\n            if (bad_idx) *bad_idx = i;\n            return 0;\n        }\n    }\n    if (bad_idx) *bad_idx = -1;\n    return 1;\n}\n\nvoid line_normalize(const line_cal_t *c, const uint16_t *raw, uint16_t *norm)\n{\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        int32_t lo = c->min[i];\n        int32_t span = (int32_t)c->max[i] - lo;\n        int32_t v;\n        if (span <= 0) {\n            v = 0;\n        } else {\n            v = ((int32_t)raw[i] - lo) * 1000 / span;\n            if (v < 0) v = 0;\n            if (v > 1000) v = 1000;\n        }\n#if !LINE_BLACK_ON_WHITE\n        v = 1000 - v;   /* 白线：反射强 -> 电压低 -> 取反 */\n#endif\n        norm[i] = (uint16_t)v;\n    }\n}\n\nvoid line_compute(const uint16_t *norm, line_result_t *r)\n{\n    int32_t sum_w = 0, sum_wx = 0;\n    uint16_t peak = 0, mask = 0;\n    uint8_t count = 0;\n\n    for (int i = 0; i < SENSOR_NUM; i++) {\n        uint16_t v = norm[i];\n        if (v > peak) peak = v;\n        if (v >= LINE_DETECT) {\n            mask |= (uint16_t)(1u << i);\n            count++;\n        }\n        int32_t w = (int32_t)v - LINE_NOISE;     /* 去掉背景噪声 */\n        if (w > 0) {\n            int32_t x = (i - (SENSOR_NUM - 1) / 2) * 1000;   /* -3000..3000 */\n            sum_w  += w;\n            sum_wx += w * x;\n        }\n    }\n\n    r->peak = peak;\n    r->mask = mask;\n    r->count = count;\n    r->on_line = (peak >= LINE_DETECT) ? 1 : 0;\n    if (r->on_line && sum_w > 0) {\n        r->pos = sum_wx / sum_w;\n    }\n    /* 没看到线时 pos 保持上一次的值，由控制层处理丢线 */\n}\n",
+   "platform": "STM32 HAL · 依赖 LC4 ADC DMA 初始化与 linesensor.h"
+  }
+ },
+ {
+  "id": "rotor-cw",
+  "version": "2.0.0",
+  "name": "五寸动力组 · CW",
+  "kind": "rotor",
+  "bus": "仿真电调",
+  "params": {
+   "thrust": 6,
+   "spin": 1
+  },
+  "note": "从上方看旋向 · 推力为示例值，含电调与桨。",
+  "kit": {
+   "shapes": [
+    [
+     "y",
+     0,
+     5,
+     0,
+     26,
+     10,
+     26,
+     2107702
+    ],
+    [
+     "y",
+     0,
+     13,
+     0,
+     24,
+     8,
+     24,
+     14239817
+    ],
+    [
+     "y",
+     0,
+     19,
+     0,
+     8,
+     8,
+     8,
+     11651282
+    ],
+    [
+     "blade",
+     0,
+     22,
+     0,
+     126,
+     2.5,
+     13,
+     2107702
+    ],
+    [
+     "blade",
+     0,
+     24,
+     0,
+     16,
+     2,
+     16,
+     14239817
+    ]
+   ],
+   "pins": [
+    [
+     "ESC.in",
+     "仿真归一化指令 0–1"
+    ],
+    [
+     "Rotor.out",
+     "垂直推力 N"
+    ],
+    [
+     "Dir",
+     "俯视 CW"
+    ]
+   ],
+   "grams": 40,
+   "file": "rotor_sim.py",
+   "code": "def thrust(command):\n    return 6*min(1,max(0,command))**2\n",
+   "platform": "Python · 纯仿真，无电调输出"
+  }
+ },
+ {
+  "id": "rotor-ccw",
+  "version": "2.0.0",
+  "name": "五寸动力组 · CCW",
+  "kind": "rotor",
+  "bus": "仿真电调",
+  "params": {
+   "thrust": 6,
+   "spin": -1
+  },
+  "note": "从上方看旋向 · 推力为示例值，含电调与桨。",
+  "kit": {
+   "shapes": [
+    [
+     "y",
+     0,
+     5,
+     0,
+     26,
+     10,
+     26,
+     2107702
+    ],
+    [
+     "y",
+     0,
+     13,
+     0,
+     24,
+     8,
+     24,
+     1538748
+    ],
+    [
+     "y",
+     0,
+     19,
+     0,
+     8,
+     8,
+     8,
+     11651282
+    ],
+    [
+     "blade",
+     0,
+     22,
+     0,
+     126,
+     2.5,
+     13,
+     2107702
+    ],
+    [
+     "blade",
+     0,
+     24,
+     0,
+     16,
+     2,
+     16,
+     1538748
+    ]
+   ],
+   "pins": [
+    [
+     "ESC.in",
+     "仿真归一化指令 0–1"
+    ],
+    [
+     "Rotor.out",
+     "垂直推力 N"
+    ],
+    [
+     "Dir",
+     "俯视 CCW"
+    ]
+   ],
+   "grams": 40,
+   "file": "rotor_sim.py",
+   "code": "def thrust(command):\n    return 6*min(1,max(0,command))**2\n",
+   "platform": "Python · 纯仿真，无电调输出"
+  }
+ },
+ {
+  "id": "quad-fc",
+  "version": "2.0.0",
+  "name": "X4 姿态控制器",
+  "kind": "fc",
+  "bus": "模拟 IMU",
+  "params": {
+   "tilt": 20,
+   "yaw": 95
+  },
+  "note": "虚拟自稳控制器，含姿态传感器。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     40,
+     2,
+     40,
+     624485
+    ],
+    [
+     "box",
+     0,
+     2,
+     0,
+     14,
+     3,
+     14,
+     2107702
+    ],
+    [
+     "box",
+     0,
+     2,
+     17,
+     10,
+     4,
+     7,
+     11651282
+    ],
+    [
+     "box",
+     -13,
+     2,
+     -12,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     -13,
+     2,
+     -8,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     -13,
+     2,
+     -4,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     -13,
+     2,
+     0,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     -13,
+     2,
+     4,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     -13,
+     2,
+     8,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     -13,
+     2,
+     12,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     13,
+     2,
+     -12,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     13,
+     2,
+     -8,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     13,
+     2,
+     -4,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     13,
+     2,
+     0,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     13,
+     2,
+     4,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     13,
+     2,
+     8,
+     3,
+     3,
+     2,
+     16760642
+    ],
+    [
+     "box",
+     13,
+     2,
+     12,
+     3,
+     3,
+     2,
+     16760642
+    ]
+   ],
+   "pins": [
+    [
+     "M1 / M3",
+     "左前 / 右后 CW"
+    ],
+    [
+     "M2 / M4",
+     "右前 / 左后 CCW"
+    ],
+    [
+     "IMU",
+     "仿真姿态反馈"
+    ],
+    [
+     "ALT",
+     "仿真高度反馈"
+    ]
+   ],
+   "grams": 18,
+   "file": "fc_sim.py",
+   "code": "def limit(roll,pitch,yaw_rate):\n    return tuple(max(-k,min(k,x)) for x,k in zip((roll,pitch,yaw_rate),(20,20,95)))\n",
+   "platform": "Python · 纯仿真姿态限幅"
+  }
+ },
+ {
+  "id": "quad-pack",
+  "version": "2.0.0",
+  "name": "4S 虚拟电源",
+  "kind": "power",
+  "bus": "仿真供电",
+  "params": {
+   "wh": 22.2
+  },
+  "note": "能耗用简化功率估算，不用于确定实机续航。",
+  "kit": {
+   "shapes": [
+    [
+     "box",
+     0,
+     0,
+     0,
+     52,
+     25,
+     80,
+     3887724
+    ],
+    [
+     "box",
+     0,
+     13,
+     0,
+     42,
+     1,
+     65,
+     16760642
+    ],
+    [
+     "box",
+     0,
+     14,
+     0,
+     12,
+     1,
+     74,
+     2107702
+    ]
+   ],
+   "pins": [
+    [
+     "BAT",
+     "仿真能量输入 Wh"
+    ],
+    [
+     "SOC",
+     "仿真余量 %"
+    ]
+   ],
+   "grams": 178,
+   "file": "energy_sim.py",
+   "code": "def remaining(wh,watts,dt):\n    return max(0, wh-max(0,watts)*dt/3600)\n",
+   "platform": "Python · 纯仿真能量积分"
+  }
+ }
+]
