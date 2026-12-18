@@ -2,7 +2,7 @@
 
 面向智能车、嵌入式和无人机竞赛的仿真工作台。导入赛场，装配硬件，绑定控制器，运行测试并对比结果。
 
-下载并解压本仓库，在桌面 Chrome 或 Edge 打开 [RoverLab.html](RoverLab.html)。在「仿真」中选择智能车、嵌入式或 X4 预设即可运行。也可以导入 [直线标定场](docs/sprint.rlscene) 和 [示例控制脚本](RoverLab/examples/main.rover)。
+下载并解压本仓库，在桌面 Chrome 或 Edge 打开 [RoverLab.html](RoverLab.html)。在「场景」中选择智能车、嵌入式或 X4 预设即可运行。也可以导入 [直线标定场](docs/sprint.rlscene) 和 [示例控制脚本](RoverLab/examples/main.rover)。
 
 - [工作台说明](RoverLab/README.md) · [控制器与本机编译](RoverLab/bridge/README.md)
 - [场景仿真手册](docs/场景仿真手册.md) · [文件格式](docs/文件格式.md) · [硬件库与数据来源](RoverLab/catalog/README.md)

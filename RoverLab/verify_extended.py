@@ -20,15 +20,23 @@ with sync_playwright() as pw:
   p.set_input_files('#file',path);p.wait_for_timeout(450)
  def fill(k,x):p.fill('#'+k,str(x))
  def pick(k,i):p.select_option('#'+k,index=i)
+ steps={
+  'models':{'models'},'work':{'work','bind'},'software':{'software'},
+  'race':{'race','watch','tuning'},'results':{'summaryPanel'}
+ }
+ assert p.locator('[data-tab]').evaluate_all('els=>els.map(el=>el.dataset.tab)')==list(steps)
  for width,height in [(1920,1080),(1440,900),(1366,768)]:
   p.set_viewport_size(dict(width=width,height=height))
-  for name in ['models','work','software','race','results','bind','watch','tuning']:
+  for name,expected in steps.items():
    tab(name);p.wait_for_timeout(110)
+   assert p.get_attribute('#flow [aria-current=step]','data-tab')==name
+   visible=set(p.locator('#inspector .panel:visible').evaluate_all('els=>els.map(el=>el.id)'))
+   assert visible==expected,(width,name,visible)
    assert p.evaluate("['body','header','.work','.panels','.transport','#rail'].every(k=>{const e=document.querySelector(k);return e.scrollWidth<=e.clientWidth+1})"),(width,name)
    assert p.evaluate("Math.abs(world.width-world.clientWidth*devicePixelRatio)<2"),(width,name)
  print('layout passed')
  click('#keys');click('#keys');click('#miniFold');click('#miniFold');click('#mini');click('[data-view=orbit]')
- click('#open');click('#openClose');click('#partsOpen');click('#savedTab');click('#cloudTab');click('#libClose')
+ click('#open');click('#openClose');tab('work');click('#partsOpen');click('#savedTab');click('#cloudTab');click('#libClose')
  tab('models')
  bad=json.loads(Path('../docs/sprint.json').read_text(encoding='utf8'))
  del bad['start'];bad.update(unit='m',limit=3,collision='guess')
@@ -69,7 +77,7 @@ with sync_playwright() as pw:
  click('#events>summary');click('#log .jump');click('#live');click('#events>summary')
  tab('software');p.set_input_files('#scriptFile','examples/main.rover');p.wait_for_timeout(400)
  assert '已编译' in p.text_content('#diagnostic')
- tab('tuning')
+ tab('race')
  p.set_input_files('#paramFile',dict(name='params.csv',mimeType='text/csv',buffer=b'key,value\ncruise,0.58'))
  p.wait_for_timeout(350);click('#tune button');fill('query','cruise');fill('query','')
  pick('sweepKey',2);fill('lo',.45);fill('hi',.55);fill('inc',.1);click('#scan')
@@ -79,7 +87,7 @@ with sync_playwright() as pw:
  save('#save','scan.rlproj')
  p.wait_for_timeout(500);p.reload();tab('models');click('#recover');p.wait_for_timeout(650)
  tab('results');assert '最快' in p.inner_text('#best')
- tab('tuning');p.locator('#versions').focus();pick('versions',1);click('#rollback')
+ tab('race');p.locator('#versions').focus();pick('versions',1);click('#rollback')
  p.wait_for_timeout(400)
  print('automatic recovery passed',errors)
  assert not errors,errors

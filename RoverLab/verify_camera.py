@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     change('帧率 fps',30)
     p.click('#shelf button:nth-of-type(1)')
     change('主频 MHz',15)
-    p.click('[data-tab=watch]')
+    p.click('[data-tab=race]')
     assert '320 × 180 · 15 fps' in p.inner_text('#cameraStatus')
     assert p.locator('#feed').evaluate('c=>[c.width,c.height]')==[320,180]
     p.select_option('#rate',label='4×')

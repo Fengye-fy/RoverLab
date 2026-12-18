@@ -48,7 +48,7 @@ async function previewScene(f,existing){
  }
  $('cancelScene').onclick=()=>d.close()
  $('acceptScene').onclick=async()=>{
-  try{await load(null,t,config);d.close();panel('race');toast(air(v)!==config.gated?'请切换到匹配的整机类型':'已加载 '+meta.name)}
+  try{await load(null,t,config);d.close();panel('work');toast(air(v)!==config.gated?'请切换到匹配的整机类型':'已加载 '+meta.name)}
   catch(e){$('details').textContent=e.message}
  }
  d.showModal()
@@ -69,7 +69,7 @@ import {vehicle,course,meshes,roles,params,validate,carNames,courses,encode} fro
 import {box,vec,buildTrack,dispose,nearest} from './course.js'
 import {W,H,labels,initial,enabled,mount,recognize,distance,perception,obstacle,advance,readLine} from './control.js'
 import {scenery,tone} from './scenery.js'
-import {setupChrome,fillRanges} from './chrome.js'
+import {setupChrome,fillRanges,showStep,showVerdict} from './chrome.js'
 const $=id=>document.getElementById(id),$$=q=>[...document.querySelectorAll(q)]
 const option=(el,key,text)=>el.add(new Option(text,key))
 let toastTimer
@@ -106,7 +106,7 @@ function bridgeImage(){
  }
  return data
 }
-let v,o,car,parts=[],track,items=[],s,mounts,playing=false,view='orbit',tab='race',selection=null,history=[]
+let v,o,car,parts=[],track,items=[],s,mounts,playing=false,view='orbit',tab='models',selection=null,history=[]
 let settings={policy:'fusion',speed:.46,stop:.31},keys=new Set(),dirty=true
 let orbit,flight,flyYaw,flyPitch,drag,last=performance.now(),acc=0
 const clip=(x,min,max)=>Math.min(max,Math.max(min,x))
@@ -316,6 +316,7 @@ function replayTick(dt){
 }
 function stats(){
  scores(s,session,playing,live,replaying)
+ if(tab==='results')showVerdict(session.imported?session.frames.at(-1):live?.state??s,session,playing)
  $('play').textContent=playing?'Ⅱ　暂停':s.done?'▶　重跑':s.t?'▶　继续':'▶　运行'
  $('clock').textContent=s.t.toFixed(2)+' s'
  $('state').textContent=live?'轨迹回放':!playing&&s.t&&!s.done?'已暂停':s.mode
@@ -447,17 +448,11 @@ function tick(now){
  requestAnimationFrame(tick)
 }
 function panel(name){
- if(name==='tuning')testing.tune()
- if(name==='work'){pause();replaying=false;setView('orbit')}
- $('railTitle').textContent=({work:'硬件组装',models:'场景导入',software:'控制代码',race:'仿真测试',results:'测试报告',bind:'接口绑定',watch:'感知数据',tuning:'运行参数'})[name]
- document.querySelector('.panels').scrollTop=0
- $('drawer').hidden=name!=='work'
- tab=name
- if(name==='work')renderWork?.()
- $$('.panel').forEach(el=>el.hidden=el.id!==(name==='results'?'summaryPanel':name))
- $$('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===name);el.setAttribute('aria-selected',el.dataset.tab===name)})
- const step=({bind:'work',watch:'race',tuning:'race'})[name]||name
- for(const el of $$('#flow button'))el.classList.toggle('active',el.dataset.tab===step)
+ const step=showStep(name)
+ if(step==='race')testing.tune()
+ if(step==='work'){pause();replaying=false}
+ tab=step
+ if(step==='work'){setView('orbit');renderWork?.()}
  indicators()
  if(selection)selection.visible=name==='bind'
  dirty=true
@@ -469,7 +464,7 @@ function selectPart(id){
  const m=parts[id]
  if(m){
   selection=new T.Box3Helper(m.geometry.boundingBox,0xff4e24)
-  m.add(selection);selection.visible=tab==='bind'
+  m.add(selection);selection.visible=tab==='work'
  }
  dirty=true
 }
@@ -747,12 +742,17 @@ function initUI(){
   if(next?.scene){previewScene(new File([JSON.stringify(next.scene)],'scene.json'),next);return}
   load(null,next??course(+e.target.value),rules({pilot:air(v)?'manual':'auto'})).catch(err=>toast(err.message))
  }
+ $('runExample').onclick=()=>chooseExample(0,true)
+ async function chooseExample(k,run=false){
+   try{
+     testing.setCode(null)
+     await load(...preset(k))
+     panel('race')
+     if(run)$('play').click()
+   }catch(e){toast(e.message)}
+ }
  setupRacePanel({
-   choose:async k=>{
-    
-    try{testing.setCode(null);await load(...preset(k));panel('race')}
-    catch(e){toast(e.message)}
-   },
+   choose:k=>chooseExample(k),
    config:()=>race,toast,
    change:next=>{
     const cameraChange=race.gated!==next.gated
@@ -794,12 +794,12 @@ function initUI(){
   if(!ready())return
   if(s.done)reset()
   playing=true;stepUntil=0;acc=0
-  if(['work','models','software','bind','results'].includes(tab))panel('race')
+  if(['work','models','software','results'].includes(tab))panel('race')
   dirty=true
  }
  $('step').onclick=()=>{
    if(!ready()||s.done)return
-   if(['work','models','software','bind','results'].includes(tab))panel('race')
+   if(['work','models','software','results'].includes(tab))panel('race')
    playing=true;stepUntil=session.tick+10;acc=.101;dirty=true
  }
  $('scrub').oninput=e=>{replaying=false;reviewFrame(+e.target.value)}
@@ -836,7 +836,7 @@ function initUI(){
    try{await load(vehicle(k),null,o.scene?inspect(o.scene).config:undefined);panel('work')}
    catch(e){toast(e.message)}
  },mark:r=>{marked=r;dirty=true},refresh:id=>{setupCar();reset();renderWork(id)},choose,save:download,toast,model:()=>car,manual:()=>race.pilot!=='auto'})
- $('workshopOpen').onclick=()=>{;panel('work');setView('orbit')}
+
  $('land').onclick=()=>{if(air(v)&&s.t&&!s.done){s.landing=true;playing=true;stepUntil=0;keys.clear();dirty=true}}
  function choose(role){
    
@@ -850,7 +850,7 @@ function initUI(){
    try{Object.assign(v,validate(next,'vehicle'));bindings();reset();toast('参数已应用')}catch(e){toast(e.message)}
  }
  $('policy').onchange=e=>{settings.policy=e.target.value;race.pilot=settings.policy==='manual'?'manual':'auto';keys.clear();reset()}
- for(const k of ['speed','stop'])$(k).oninput=e=>{settings[k]=+e.target.value;sync()}
+ for(const k of ['speed','stop'])$(k).oninput=e=>{settings[k]=+e.target.value;sync();testing.tune()}
  $('legacySave').onclick=()=>download('RoverLab.json',project())
  $('exportCar').onclick=()=>download('vehicle.json',v)
 

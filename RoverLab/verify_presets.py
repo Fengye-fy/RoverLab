@@ -7,8 +7,9 @@ with sync_playwright() as pw:
  p.on("console",lambda m:print("console",m.text[:120]) if m.type=='error' else None)
  p.goto(Path('../RoverLab.html').resolve().as_uri())
  for k in [0,4,1]:
+  p.click("[data-tab=models]")
   p.click(f'[data-preset="{k}"]')
-  p.wait_for_timeout(400)
+  p.wait_for_selector('#flow [data-tab=race][aria-current=step]')
   p.select_option('#rate',label='4×')
   p.click('#play')
   p.wait_for_function("['完赛','DNF'].includes(document.getElementById('outcome').textContent)",timeout=145000)

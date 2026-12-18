@@ -1,12 +1,11 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>RoverLab 2.0 · 移动机器人仿真工作台</title><link rel="icon" href="data:,"><style>/*CSS*/</style></head><body>
 <header>
-<div class="brand"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect class="logo-bg" width="36" height="36" rx="10"/><path class="logo-mark" d="M9 26V10h11c9 0 9 11 0 11h-5m5 0 6 6" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>RoverLab</b><span class="version">2.0</span></div>
+<div class="identity"><div class="brand"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect class="logo-bg" width="36" height="36" rx="10"/><path class="logo-mark" d="M9 26V10h11c9 0 9 11 0 11h-5m5 0 6 6" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>RoverLab</b><span class="version">2.0</span></div>
 <div class="title"><strong id="project"></strong><small id="sceneName"></small></div>
-<em id="state">就绪</em>
-<nav aria-label="工程流程" id="flow"><button data-tab="models"><i>01</i>场景</button><button data-tab="work" id="workshopOpen"><i>02</i>组装</button><button data-tab="software"><i>03</i>代码</button><button data-tab="race" class="active"><i>04</i>仿真</button><button data-tab="results"><i>05</i>报告</button></nav>
+<em id="state">就绪</em></div>
+<nav aria-label="工程流程" id="flow"><button data-tab="models" class="active" aria-current="step"><i>01</i>场景</button><button data-tab="work" id="workshopOpen"><i>02</i>组装</button><button data-tab="software"><i>03</i>代码</button><button data-tab="race"><i>04</i>仿真</button><button data-tab="results"><i>05</i>报告</button></nav>
 <div class="actions">
-<button id="inspectorToggle" aria-controls="inspector" aria-expanded="false" title="打开参数面板"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7m3 0h2M2 11.5h2m3 0h7M9 3v3m-2 4v3"/></svg>参数</button>
-<button id="partsOpen" title="检索组件、查看模型与性能曲线"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>硬件库</button>
+<button id="inspectorToggle" aria-controls="inspector" aria-expanded="false" title="打开步骤检查器"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7m3 0h2M2 11.5h2m3 0h7M9 3v3m-2 4v3"/></svg>检查器</button>
 <button id="open" title="打开工程、赛况或模型（Ctrl+O），也可直接把文件拖进窗口"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4V13h11l2-6.5H4.5L2.5 13M1.5 4V2.5h4l1.5 1.5h5.5v2.5"/></svg>打开工程</button>
 <button id="save" title="保存工程包（Ctrl+S）"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>保存工程</button>
 <button id="keys" popovertarget="keymap" title="快捷键（?）" aria-label="快捷键"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M4 6.5h1m2 0h1m2 0h1m-7 3h7"/></svg></button>
@@ -47,7 +46,7 @@
 <button id="play" class="primary" title="运行 / 暂停（空格）">▶　运行</button>
 <button id="land" hidden>降落</button>
 <button id="reset" title="复位本局（Home）">↺　复位</button>
-<button id="rerun">重跑</button><button id="step" title="推进 0.1 秒（.）">单步</button>
+<button id="rerun" title="复位并按当前参数运行">↻ 重跑</button><button id="step" title="推进 0.1 秒（.）">单步</button>
 <select id="rate" aria-label="仿真倍速" title="仿真倍速（[ 与 ]）"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select>
 <div class="timeline"><input type="range" id="scrub" min="0" step="1" value="0" max="0" aria-label="轨迹回放位置" title="暂停后拖动查看任意时刻"><output id="cursor"></output></div>
 <button id="replay" title="从当前位置回放本局">▶ 回放</button><button id="live" hidden>返回现场</button>
@@ -58,9 +57,8 @@
 <details class="events" id="events"><summary><b>赛事与决策记录</b><span id="logCount"></span></summary><div id="log" aria-live="polite"></div></details>
 </section>
 <div id="scrim" aria-hidden="true"></div>
-<aside id="inspector" aria-label="参数面板">
-<div class="sheethead"><b>参数面板</b><button id="inspectorClose" aria-label="关闭参数面板"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>
-<div id="rail"><b id="railTitle">仿真测试</b><button data-tab="bind">绑定</button><button data-tab="watch">感知</button><button data-tab="tuning">调参</button></div>
+<aside id="inspector" aria-label="步骤检查器">
+<div id="rail"><b id="railTitle">导入场景</b><button id="inspectorClose" aria-label="关闭检查器">×</button></div>
 <div class="panels">
 <div class="panel" id="software" hidden><h3>离线控制脚本</h3><div class="pair"><button onclick="scriptFile.click()">导入 .rover</button><button onclick="folder.click()">代码目录</button></div>
 <input id="folder" type="file" webkitdirectory hidden><input id="scriptFile" type="file" accept=".rover" hidden>
@@ -69,18 +67,11 @@
 <p>运行 bridge/start-build.cmd 选择可信入口，在新打开的工作台中编译。修改本机源文件后可重新编译。</p>
 <button class="wide" id="nativeBuild">编译并连接本机控制器</button><pre id="buildLog" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
 <button class="wide" id="connectROS">连接已有桥接 / ROS 2</button></div>
-<div class="panel" id="tuning" hidden><h3>运行参数</h3><input class="wide" id="query" placeholder="搜索名称或单位"><div id="tune"></div>
-<input hidden id="paramFile" type="file" accept=".json,.csv"><button class="wide" onclick="paramFile.click()">导入参数 JSON / CSV</button>
-<h3>参数扫描</h3><select id="sweepKey"></select><div class="xyz"><label>从<input id="lo" type="number" value=".3" step=".01"></label><label>至<input id="hi" type="number" value=".6" step=".01"></label><label>步长<input id="inc" type="number" value=".1" step=".01"></label></div><div class="pair"><button id="scan">连续运行</button><button id="stopScan">停止扫描</button></div>
-<h3>配置快照</h3><select id="versions"><option>选择配置</option></select><button class="wide" id="rollback">恢复所选版本</button></div>
-<div class="panel" id="summaryPanel" hidden><h3>最近两次测试</h3><div id="ab"></div><canvas id="plot" width="560" height="250"></canvas><div id="scanResults" hidden><h3>扫描成绩 · 秒</h3><canvas id="scanPlot" width="560" height="200"></canvas><p id="best"></p></div><button class="primary wide" id="testReport">导出测试报告</button></div>
-<div class="panel" id="race">
-<div class="row head"><b>竞赛预设</b></div>
-<div id="disciplines">
-<button data-preset="1"><svg viewBox="0 0 32 26"><rect x="9" y="5" width="14" height="16" rx="3"/><path d="M5 4v5m0 8v5M27 4v5m0 8v5M13 10h6m-6 4h6M16 1v4"/></svg>嵌入式</button>
-<button data-preset="0"><svg viewBox="0 0 32 26"><path d="M3 9V4h6m14 0h6v5M3 17v5h6m14 0h6v-5M6 13Q16 1 26 13Q16 25 6 13Z"/><circle cx="16" cy="13" r="3"/></svg>智能车</button>
-<button data-preset="4"><svg viewBox="0 0 32 26"><circle cx="6" cy="6" r="4.3"/><circle cx="26" cy="6" r="4.3"/><circle cx="6" cy="20" r="4.3"/><circle cx="26" cy="20" r="4.3"/><path d="m6 6 20 14m0-14L6 20"/></svg>无人机</button>
-</div>
+<div class="panel" id="summaryPanel" hidden><div class="verdict"><strong id="decision"></strong><p id="basis"></p><dl id="facts">
+<dt>用时 / 限时</dt><dd id="elapsed"></dd><dt>检查点 / 门</dt><dd id="reached"></dd>
+<dt>碰撞</dt><dd id="hits"></dd><dt>总用时</dt><dd id="totalTime"></dd></dl></div>
+<h3>最近两次测试</h3><div id="ab"></div><canvas id="plot" width="560" height="250"></canvas><div id="scanResults" hidden><h3>扫描结果 · 秒</h3><canvas id="scanPlot" width="560" height="200"></canvas><p id="best"></p></div><button class="primary wide" id="testReport">导出测试报告</button></div>
+<div class="panel" id="race" hidden>
 <div id="scoreboard">
 <div class="row"><small id="eventName"></small><b id="outcome"></b></div>
 <div class="time"><output id="score">0.00</output><span class="unit">s</span><span id="extra"></span></div>
@@ -103,11 +94,14 @@
 </div>
 </div>
 <div class="panel" id="work" hidden>
+<button id="partsOpen" title="检索组件、查看模型与性能曲线"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>硬件库</button>
 <div class="tools"><button id="backEdit">撤销</button><button id="forwardEdit">重做</button><button id="rig">保存整机</button></div>
 <div id="issues"></div><div id="blockTools" hidden>
 <div class="tools"><button id="rotatePart" title="Shift 15°，Alt 自定角度">旋转 90°</button><button id="copyPart">复制</button><button id="mirrorPart">镜像</button><button id="arrayPart">阵列</button><button id="groupParts">编组</button><button id="cutPart">拆下</button></div>
 <div id="fields"></div><button id="storePart">存入库</button> <button id="partPack">导出零件</button></div>
 <h3>电气连接</h3><div class="pair"><select id="fromPin"></select><select id="toPin"></select></div><button id="wire" class="wide">连接端口</button><div id="wires"></div>
+<h3>平台模型</h3><select id="vehicle" aria-label="平台模型"></select><label>导入网格作为<select id="importPlatform"><option value="car">差速小车</option><option value="x4">X4 四旋翼机架</option></select></label><button id="carFile" class="wide">＋ 导入平台模型</button>
+<details><summary>网格导入设置</summary><label>单位<select id="unit"><option value="auto">按格式</option><option value="1">米</option><option value=".01">厘米</option><option value=".001">毫米</option></select></label><label>向上轴<select id="axis"><option value="auto">按格式</option><option>Y</option><option>Z</option></select></label><label>绕竖轴旋转<select id="yaw"><option>0</option><option>90</option><option>180</option><option>270</option></select></label></details>
 <h3>新建平台</h3>
 <div class="pair"><button id="newRover">四驱小车</button><button id="newQuad">X4 四旋翼</button></div>
 <button class="wide" id="importAir">导入自有 X4 机架</button>
@@ -117,6 +111,10 @@
 <button class="wide" id="partsZip">导出清单、引脚与驱动 ZIP ↓</button>
 <div id="benchMount"></div><div id="installed"></div><div id="moduleEdit"></div>
 </div>
+<div class="panel" id="tuning" hidden><h3>调参 · 修改后重跑</h3><input class="wide" id="query" placeholder="搜索名称或单位"><div id="tune"></div>
+<input hidden id="paramFile" type="file" accept=".json,.csv"><button class="wide" onclick="paramFile.click()">导入参数 JSON / CSV</button>
+<h3>参数扫描</h3><select id="sweepKey"></select><div class="xyz"><label>从<input id="lo" type="number" value=".3" step=".01"></label><label>至<input id="hi" type="number" value=".6" step=".01"></label><label>步长<input id="inc" type="number" value=".1" step=".01"></label></div><div class="pair"><button id="scan">连续运行</button><button id="stopScan">停止扫描</button></div>
+<h3>配置快照</h3><select id="versions"><option>选择配置</option></select><button class="wide" id="rollback">恢复所选版本</button></div>
 <div class="panel" id="watch" hidden>
 <div class="row head"><b>前视摄像头</b><small id="cameraStatus">RGB · 192 × 112</small></div>
 <canvas id="feed" width="192" height="112"></canvas>
@@ -126,12 +124,17 @@
 </div>
 <div id="roadControls"><div class="row head"><b>七路循迹</b></div><div id="sensors"></div></div>
 </div>
-<div class="panel" id="models" hidden>
-<h3>比赛场景</h3><button id="trackFile" class="wide primary">导入场景包 / JSON</button><select id="course" aria-label="赛道模型"></select><div id="sceneInfo"></div><button id="recover" class="wide">恢复自动保存</button><h3>平台模型</h3><select id="vehicle" aria-label="平台模型"></select><label>导入网格作为<select id="importPlatform"><option value="car">差速小车</option><option value="x4">X4 四旋翼机架</option></select></label><button id="carFile" class="wide">＋ 导入平台模型</button>
-<details><summary>网格导入设置</summary><label>单位<select id="unit"><option value="auto">按格式</option><option value="1">米</option><option value=".01">厘米</option><option value=".001">毫米</option></select></label><label>向上轴<select id="axis"><option value="auto">按格式</option><option>Y</option><option>Z</option></select></label><label>绕竖轴旋转<select id="yaw"><option>0</option><option>90</option><option>180</option><option>270</option></select></label></details>
-<h3>导出</h3><div class="pair"><button id="exportCar">导出平台</button><button id="legacySave">工程 JSON</button></div></div>
+<div class="panel" id="models">
+<button id="trackFile" class="wide primary">导入场景包 / JSON</button><div class="row head"><b>竞赛预设</b></div>
+<div id="disciplines">
+<button data-preset="1"><svg viewBox="0 0 32 26"><rect x="9" y="5" width="14" height="16" rx="3"/><path d="M5 4v5m0 8v5M27 4v5m0 8v5M13 10h6m-6 4h6M16 1v4"/></svg>嵌入式</button>
+<button data-preset="0"><svg viewBox="0 0 32 26"><path d="M3 9V4h6m14 0h6v5M3 17v5h6m14 0h6v-5M6 13Q16 1 26 13Q16 25 6 13Z"/><circle cx="16" cy="13" r="3"/></svg>智能车</button>
+<button data-preset="4"><svg viewBox="0 0 32 26"><circle cx="6" cy="6" r="4.3"/><circle cx="26" cy="6" r="4.3"/><circle cx="6" cy="20" r="4.3"/><circle cx="26" cy="20" r="4.3"/><path d="m6 6 20 14m0-14L6 20"/></svg>无人机</button>
+</div>
+<button class="wide" id="runExample">▶　一键运行智能车示例</button>
+<h3>场景列表</h3><select id="course" aria-label="赛道模型"></select><div id="sceneInfo"></div><button id="recover" class="wide">恢复自动保存</button><h3>导出</h3><div class="pair"><button id="exportCar">导出平台</button><button id="legacySave">工程 JSON</button></div></div>
 <div class="panel" id="bind" hidden>
-<h3>零件与功能</h3>
+<h3>零件与功能绑定</h3>
 <select id="part" aria-label="零件"></select><label>硬件功能<select id="role"></select></label><button class="wide" id="assign">绑定到该零件</button>
 <button id="pickHardware" class="wide">＋ 从硬件库选配</button>
 <div id="profileList"></div>
@@ -145,7 +148,7 @@
 <div class="libbody">
 <div class="libcatalog">
 <div class="libtabs"><button id="savedTab">本地可用</button><button id="cloudTab">云端目录</button><button id="benchTab">性能与曲线</button></div>
-<div id="connect" hidden><div class="liburl"><input id="catalogURL" type="url" placeholder="https://…/hardware/" aria-label="硬件库地址"><button id="refresh">同步目录</button></div></div>
+<div id="connect" hidden><details><summary>同步设置</summary><div class="liburl"><input id="catalogURL" type="url" placeholder="https://…/hardware/" aria-label="硬件库地址"><button id="refresh">同步目录</button></div></details></div>
 <div id="libNotice" role="status"></div>
 <input id="libSearch" type="search" placeholder="搜索型号或接口…" aria-label="搜索型号">
 <div id="filters"></div><div id="benchFilters" hidden><select id="benchCategory" aria-label="性能类别"></select><label><input type="checkbox" id="onlySeries">仅有测试数据</label><small id="benchCount"></small></div>

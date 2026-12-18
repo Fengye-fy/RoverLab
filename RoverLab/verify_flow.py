@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import sys,json
-n=int(sys.argv[1])
+n=int(sys.argv[1]) if len(sys.argv)>1 else 3
 out=Path('../output/playwright')
 with sync_playwright() as p:
  b=p.chromium.launch(channel="chrome")
@@ -19,7 +19,7 @@ with sync_playwright() as p:
   q.screenshot(path=out/f's{n}-{w}.png')
  for name in ['top','free','eye','orbit']:click('[data-view='+name+']')
  click('#home')
- for name in ['watch','bind','work','race','models']:click('[data-tab='+name+']')
+ assert q.is_visible('#flow [data-tab=models][aria-current=step]') and q.is_visible('#trackFile')
  if n>=2:
   click('[data-tab=work]');click('#newRover')
   q.wait_for_timeout(400)
@@ -32,11 +32,11 @@ with sync_playwright() as p:
   dl.value.save_as(out/'test.rlrig')
   q.set_input_files('#file',out/'test.rlrig');q.wait_for_timeout(450)
   print('instances',q.locator('#tree button').count(),errors)
-  click('[data-tab=race]');click('[data-preset="0"]');q.wait_for_timeout(450)
+  click('[data-tab=models]');click('[data-preset="0"]');q.wait_for_selector('#race')
  q.set_input_files('#file',dict(name='bad.rlscene',mimeType='application/zip',buffer=b'bad'))
  q.wait_for_selector('#errorFile');click('#cancelScene')
  q.set_input_files('#file','../docs/sprint.rlscene')
- click('#acceptScene')
+ click('#acceptScene');q.wait_for_selector('#work')
  click('#step');q.wait_for_timeout(600);click('#reset')
  q.select_option('#rate',label="4×");click('#play')
  q.wait_for_function("document.querySelector('#outcome').textContent.includes('完赛')",timeout=30000)
@@ -46,9 +46,9 @@ with sync_playwright() as p:
   click('[data-tab=software]')
   q.fill('#source','require missing');click('#compile');assert '缺少接口 missing' in q.inner_text('#diagnostic')
   click('#builtin');click('#compile');print(q.inner_text('#diagnostic'))
-  click('[data-tab=tuning]');q.locator('#tune input[type=number]').nth(2).fill('0.65')
+  click('[data-tab=race]');q.locator('#tune input[type=number]').nth(2).fill('0.65')
   click('#rerun');q.wait_for_function("document.querySelector('#outcome').textContent.includes('完赛')",timeout=25000)
-  click('[data-tab=results]');print(q.inner_text('#ab'))
+  click('[data-tab=results]');q.wait_for_function("document.querySelector('#decision').textContent==='通过'");print(q.inner_text('#ab'))
   for key in ['testReport','save','csv','report']:
    with q.expect_download() as dl:click('#'+key)
    dl.value.save_as(out/dl.value.suggested_filename)
