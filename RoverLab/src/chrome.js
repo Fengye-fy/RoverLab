@@ -23,6 +23,12 @@ export function setupChrome(){
  toggle.onclick=()=>open(!document.body.classList.contains('inspector-open'))
  $('scrim').onclick=$('inspectorClose').onclick=()=>open(false)
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('inspector-open'))open(false)})
+ // Scoreboard outcome shares the report gate's state colours (see showVerdict).
+ const outcome=$('outcome'),states={完赛:'pass',DNF:'fail',进行中:'run',已暂停:'hold'}
+ new MutationObserver(()=>{
+  const state=states[outcome.textContent]||'idle'
+  if(outcome.dataset.state!==state)outcome.dataset.state=state
+ }).observe(outcome,{childList:true,characterData:true,subtree:true})
 }
 
 const steps={
@@ -38,9 +44,11 @@ export function showStep(name){
  $('railTitle').textContent=title
  $('drawer').hidden=step!=='work'
  for(const el of document.querySelectorAll('.panel'))el.hidden=!ids.includes(el.id)
- for(const button of $('flow').children){
-  const current=button.dataset.tab===step
+ const order=[...$('flow').children].map(b=>b.dataset.tab),at=order.indexOf(step)
+ for(const [i,button] of [...$('flow').children].entries()){
+  const current=i===at
   button.classList.toggle('active',current)
+  button.classList.toggle('done',i<at)
   if(current)button.setAttribute('aria-current','step')
   else button.removeAttribute('aria-current')
  }
@@ -59,6 +67,7 @@ export function showVerdict(state,session,playing){
  const failed=!!outcome&&outcome!=='完赛'
  $('decision').textContent=outcome==='完赛'?'通过':failed?'未通过':playing?'测试中':t?'尚未完成':'未测试'
  $('decision').classList.toggle('failed',failed)
+ $('decision').closest('.verdict').dataset.state=outcome==='完赛'?'pass':failed?'fail':playing?'run':t?'hold':'idle'
  $('basis').textContent=(session.imported?'赛况回放 · ':'')+(outcome?
   (failed&&mode==='已落地'&&passed<total?'落地前未穿完全部门':mode)+' · '+outcome:
   playing?'等待本局结束':t?'本局已暂停':'暂无本局结果')

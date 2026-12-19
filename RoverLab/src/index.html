@@ -65,7 +65,7 @@
 <h3 id="filename">main.rover</h3><textarea id="source" spellcheck="false"></textarea><p id="diagnostic">内置控制器</p>
 <div class="pair"><button id="compile" class="primary">编译并绑定</button><button id="builtin">恢复内置</button></div><p id="available"></p><h3>本机编译 · C / C++ / Python</h3>
 <p>运行 bridge/start-build.cmd 选择可信入口，在新打开的工作台中编译。修改本机源文件后可重新编译。</p>
-<button class="wide" id="nativeBuild">编译并连接本机控制器</button><pre id="buildLog" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<button class="wide" id="nativeBuild">编译并连接本机控制器</button><pre id="buildLog"></pre>
 <button class="wide" id="connectROS">连接已有桥接 / ROS 2</button></div>
 <div class="panel" id="summaryPanel" hidden><div class="verdict"><strong id="decision"></strong><p id="basis"></p><dl id="facts">
 <dt>用时 / 限时</dt><dd id="elapsed"></dd><dt>检查点 / 门</dt><dd id="reached"></dd>
@@ -180,4 +180,4 @@
 </div></dialog>
 <div id="dropOverlay" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M4 14v5.5h16V14"/></svg><b>松开以打开</b></div></div>
 <input type="file" hidden id="file">
-<div hidden id="marquee" style="position:fixed;z-index:10;background:#61cca81c;border:1px solid #61cca8;pointer-events:none"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="preview"><h3>场景校验</h3><canvas id="plan" width="480" height="230"></canvas><pre id="details"></pre><button id="cancelScene">取消</button> <button id="errorFile">导出修正清单</button> <button class="primary" id="acceptScene">确认加载</button></dialog><!--APP--></body></html>
+<div hidden id="marquee"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="preview"><h3>场景校验</h3><canvas id="plan" width="480" height="230"></canvas><pre id="details"></pre><button id="cancelScene">取消</button> <button id="errorFile">导出修正清单</button> <button class="primary" id="acceptScene">确认加载</button></dialog><!--APP--></body></html>
